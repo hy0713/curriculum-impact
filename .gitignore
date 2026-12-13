@@ -29,3 +29,4 @@ tmp/
 .env.*
 !.env.example
 __pycache__/
+/release/
