@@ -1,0 +1,1299 @@
+{
+  "courses": [
+    {
+      "id": "2026-C067",
+      "planId": "2026",
+      "code": "CS132A",
+      "name": "经典算法的设计与实现",
+      "credits": 2.0,
+      "semester": "3",
+      "period": "SECOND",
+      "selectionGroup": "ELECTIVE",
+      "module": "选修课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "2026版计算机科学与技术专业人才培养方案",
+      "sourcePage": 18,
+      "note": "由PDF课程设置表整理；学分归属与开课时间分开保存。"
+    }
+  ],
+  "correspondences": [
+    {
+      "id": "Iafeddef561124bcae158",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "MERGE",
+      "oldCourseIds": [
+        "2022-C066",
+        "2022-C067"
+      ],
+      "newCourseIds": [
+        "2026-C054"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "疑似理论与实践整合：2022分别为32学时理论与32学时实践，2026为48学时（32讲授、16实验）；组内学分4→3。CS125A由旧实践课代码变为新课程代码，不能仅同码匹配。课程大纲未提供，内容承接仍属推断。 记录依据：2022版PDF第30页“数据挖掘与应用”2学分；2022版PDF第30页“数据挖掘实践项目”2学分；2026版PDF第17页“数据挖掘与应用”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ie493309e31ffc21f3a12",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "MERGE",
+      "oldCourseIds": [
+        "2022-C068",
+        "2022-C069"
+      ],
+      "newCourseIds": [
+        "2026-C055"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "疑似理论与实践整合：2022两门各2学分，2026一门3学分，表中含40讲授与8实践学时；组内学分4→3，开课由6调整至4。 记录依据：2022版PDF第30页“并行计算”2学分；2022版PDF第30页“并行计算实践项目”2学分；2026版PDF第17页“并行计算”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I8cbb5b08b3090c41433f",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "MERGE",
+      "oldCourseIds": [
+        "2022-C052",
+        "2022-C053"
+      ],
+      "newCourseIds": [
+        "2026-C053"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版课程名称同时覆盖云计算与大数据主题，仍处于数据科学方向，旧两门合计4学分，新一门2学分；据名称与方向位置推测整合，不据此断言旧内容全部保留。 记录依据：2022版PDF第29页“云计算导论”2学分；2022版PDF第29页“大数据应用基础”2学分；2026版PDF第17页“云计算与大数据”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I11005989ec7f24f42580",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "SPLIT",
+      "oldCourseIds": [
+        "2022-C029"
+      ],
+      "newCourseIds": [
+        "2026-C032",
+        "2026-C033"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "疑似实验独立设课：2022大学物理B为4学分且含实验，2026为3学分物理和1学分独立实验，两者均第2学期，组内学分4→4。 记录依据：2022版PDF第27页“大学物理B”4学分；2026版PDF第15页“大学物理B”3学分；2026版PDF第15页“大学物理实验B”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ied38f2c82d321d6eec81",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "SPLIT",
+      "oldCourseIds": [
+        "2022-C034"
+      ],
+      "newCourseIds": [
+        "2026-C036",
+        "2026-C037"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "原1学分劳动教育与实践拆成理论0.5和实践0.5；新版两条处于不计专业总学分的综合模块。原始条目学分相等，不代表计入口径相同。 记录依据：2022版PDF第28页“劳动教育与实践”1学分；2026版PDF第15页“劳动教育理论”0.5学分；2026版PDF第15页“劳动教育实践”0.5学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "If2e1c1df859a0247fccc",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RESTRUCTURED",
+      "oldCourseIds": [
+        "2022-C006",
+        "2022-C007",
+        "2022-C008",
+        "2022-C009"
+      ],
+      "newCourseIds": [
+        "2026-C006",
+        "2026-C007",
+        "2026-C008",
+        "2026-C009",
+        "2026-C010",
+        "2026-C011",
+        "2026-C012"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "系列课程由4条调整为7条，原合计2学分，新版前6条各0.25、第7条0.5，合计仍2学分。按系列重组展示，避免任意把旧四条与新前四条作逐门等价。 记录依据：2022版PDF第26页“形势与政策1”0.5学分；2022版PDF第26页“形势与政策2”0.5学分；2022版PDF第26页“形势与政策3”0.5学分；2022版PDF第26页“形势与政策4”0.5学分；2026版PDF第13页“形势与政策Ⅰ”0.25学分；2026版PDF第13页“形势与政策Ⅱ”0.25学分；2026版PDF第13页“形势与政策Ⅲ”0.25学分；2026版PDF第14页“形势与政策Ⅳ”0.25学分；2026版PDF第14页“形势与政策Ⅴ”0.25学分；2026版PDF第14页“形势与政策Ⅵ”0.25学分；2026版PDF第14页“形势与政策Ⅶ”0.5学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I9294f0e113586294828e",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RESTRUCTURED",
+      "oldCourseIds": [
+        "2022-C035",
+        "2022-C030",
+        "2022-C031",
+        "2022-C032",
+        "2022-C033"
+      ],
+      "newCourseIds": [
+        "2026-C034",
+        "2026-C035"
+      ],
+      "status": "INFERRED",
+      "confidence": "LOW",
+      "evidence": "职业规划与创新创业相关模块疑似重组，现有材料不足以建立逐门等价。旧四门创新创业课程属于备选、至少修2学分，另有未列为具体课程的4学分实践说明；不能将本组备选条目学分求和当作毕业要求变化。 记录依据：2022版PDF第28页“人生规划与职前教育”0.5学分；2022版PDF第27页“创新创业教育基础”1学分；2022版PDF第28页“TRIZ创新方法”1学分；2022版PDF第28页“创业培训”1学分；2022版PDF第28页“创新、发明与知识产权实践”1学分；2026版PDF第15页“职业规划与创新创业基础”2学分；2026版PDF第15页“创新创业实践”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I63ab3cccb7ff351a1385",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C022"
+      ],
+      "newCourseIds": [
+        "2026-C025"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "名称核心主题与修读位置对应，推测为更名或教学内容调整；同一对应不保证内容完全相同。 记录依据：2022版PDF第27页“高等数学1C”4.5学分；2026版PDF第14页“高等数学1”4.5学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Id6d1a80bb502eba36b36",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C023"
+      ],
+      "newCourseIds": [
+        "2026-C026"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "名称核心主题与修读位置对应，推测为更名或教学内容调整；同一对应不保证内容完全相同。 记录依据：2022版PDF第27页“高等数学2C”4.5学分；2026版PDF第14页“高等数学2”5学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I158bb527abff71d2733b",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C024"
+      ],
+      "newCourseIds": [
+        "2026-C031"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "名称核心主题与修读位置对应，推测为更名或教学内容调整；同一对应不保证内容完全相同。 记录依据：2022版PDF第27页“线性代数C”2.5学分；2026版PDF第15页“线性代数”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ib1d642ad13241b7569b9",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C025"
+      ],
+      "newCourseIds": [
+        "2026-C027"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "名称核心主题与修读位置对应，推测为更名或教学内容调整；同一对应不保证内容完全相同。 记录依据：2022版PDF第27页“概率论与数理统计C”3学分；2026版PDF第14页“概率论与数理统计A”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Id801c95081dc55f2f097",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C041"
+      ],
+      "newCourseIds": [
+        "2026-C083"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "名称核心主题与修读位置对应，推测为更名或教学内容调整；同一对应不保证内容完全相同。 记录依据：2022版PDF第29页“面向对象程序设计(Java)A”4学分；2026版PDF第16页“面向对象程序设计”4学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I6bc8fa8a64ffc6a135a2",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C046"
+      ],
+      "newCourseIds": [
+        "2026-C048"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "名称核心主题与修读位置对应，推测为更名或教学内容调整；同一对应不保证内容完全相同。 记录依据：2022版PDF第29页“工程导论”2学分；2026版PDF第17页“计算机科学与工程导论”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I162128aeadd214b6869f",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C048"
+      ],
+      "newCourseIds": [
+        "2026-C068"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "名称核心主题与修读位置对应，推测为更名或教学内容调整；同一对应不保证内容完全相同。 记录依据：2022版PDF第29页“Linux操作系统编程”2学分；2026版PDF第18页“操作系统编程”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I1f363fd70e88e132d931",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C049"
+      ],
+      "newCourseIds": [
+        "2026-C050"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "名称核心主题与修读位置对应，推测为更名或教学内容调整；同一对应不保证内容完全相同。 记录依据：2022版PDF第29页“人工智能导论（双语）”2学分；2026版PDF第17页“人工智能基础（双语）”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I67f544cef88455b4f714",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C056"
+      ],
+      "newCourseIds": [
+        "2026-C059"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "名称核心主题与修读位置对应，推测为更名或教学内容调整；同一对应不保证内容完全相同。 记录依据：2022版PDF第29页“计算机图形学B”3学分；2026版PDF第18页“计算机图形学”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I6c2d375987fbcf135a8c",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C058"
+      ],
+      "newCourseIds": [
+        "2026-C057"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "名称核心主题与修读位置对应，推测为更名或教学内容调整；同一对应不保证内容完全相同。 记录依据：2022版PDF第30页“Java企业级应用开发（JavaEE）”3.5学分；2026版PDF第18页“Java企业级应用开发”3.5学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ifa556a85990ea3415be1",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C078"
+      ],
+      "newCourseIds": [
+        "2026-C079"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "名称核心主题与修读位置对应，推测为更名或教学内容调整；同一对应不保证内容完全相同。 记录依据：2022版PDF第31页“机器学习”2学分；2026版PDF第19页“机器学习基础与实践”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I558cd9d698463dad8e6e",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "2022-C071"
+      ],
+      "newCourseIds": [
+        "2026-C072"
+      ],
+      "status": "INFERRED",
+      "confidence": "LOW",
+      "evidence": "两版均为与计算机视觉配套的第6学期下半实践、2学分，推测实践课程重命名/重构；新版另有深度学习基础与实践，不能据现有材料排除其他承接方式，保留低置信度。 记录依据：2022版PDF第30页“基于深度学习的计算机视觉实践项目”2学分；2026版PDF第19页“智能视觉系统开发实践”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I94eb4992979aba935be4",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C001"
+      ],
+      "newCourseIds": [
+        "2026-C001"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第26页“思想道德与法治”3学分；2026版PDF第13页“思想道德与法治”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I4c2a78ae0eb9e704cc59",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C002"
+      ],
+      "newCourseIds": [
+        "2026-C002"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第26页“中国近现代史纲要”3学分；2026版PDF第13页“中国近现代史纲要”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I1978e99b195384427d46",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C003"
+      ],
+      "newCourseIds": [
+        "2026-C003"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第26页“马克思主义基本原理”3学分；2026版PDF第13页“马克思主义基本原理”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I32b473b6c41f53be6509",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C004"
+      ],
+      "newCourseIds": [
+        "2026-C004"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第26页“毛泽东思想和中国特色社会主义理论体系概论”3学分；2026版PDF第13页“毛泽东思想和中国特色社会主义理论体系概论”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ib1adf499f479b9598245",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C005"
+      ],
+      "newCourseIds": [
+        "2026-C005"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第26页“习近平新时代中国特色社会主义思想概论”3学分；2026版PDF第13页“习近平新时代中国特色社会主义思想概论”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I44b1ec91defb262f8f61",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C010"
+      ],
+      "newCourseIds": [
+        "2026-C013"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第26页“大学英语1”3学分；2026版PDF第14页“大学英语1”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I3d4c80b7fa744fc4cc77",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C011"
+      ],
+      "newCourseIds": [
+        "2026-C014"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第26页“大学英语2”3学分；2026版PDF第14页“大学英语2”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Iaedd917b0e689062fe2b",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C012"
+      ],
+      "newCourseIds": [
+        "2026-C015"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第26页“跨文化英语”2学分；2026版PDF第14页“跨文化英语”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I594fc43594625295b01c",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C013"
+      ],
+      "newCourseIds": [
+        "2026-C016"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“科技英语”2学分；2026版PDF第14页“科技英语”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ic26c6c940ec33f8cfd0e",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C014"
+      ],
+      "newCourseIds": [
+        "2026-C017"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“军事技能”1学分；2026版PDF第14页“军事技能”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ia35866c76883a760fe05",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C015"
+      ],
+      "newCourseIds": [
+        "2026-C018"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“军事理论”1学分；2026版PDF第14页“军事理论”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I1884507181c6164e8f87",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C016"
+      ],
+      "newCourseIds": [
+        "2026-C019"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“体育1”1学分；2026版PDF第14页“体育1”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ica27fb8582fe3df41ada",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C017"
+      ],
+      "newCourseIds": [
+        "2026-C020"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“体育2”1学分；2026版PDF第14页“体育2”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I722b7a6ae9b6aa6bc6bd",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C018"
+      ],
+      "newCourseIds": [
+        "2026-C021"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“体育3”1学分；2026版PDF第14页“体育3”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I4ada35160178397665c6",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C019"
+      ],
+      "newCourseIds": [
+        "2026-C022"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“体育4”1学分；2026版PDF第14页“体育4”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ifdca58c1575e21d363d9",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C020"
+      ],
+      "newCourseIds": [
+        "2026-C023"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“体育5”0.5学分；2026版PDF第14页“体育5”0.5学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I77843659f043a643a455",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C021"
+      ],
+      "newCourseIds": [
+        "2026-C024"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“体育6”0.5学分；2026版PDF第14页“体育6”0.5学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I7f8fc10226ac7e5f9990",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C026"
+      ],
+      "newCourseIds": [
+        "2026-C028"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“离散数学”3学分；2026版PDF第15页“离散数学”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I3d785cee9b227f84ac4e",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C027"
+      ],
+      "newCourseIds": [
+        "2026-C029"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“数据统计与分析”2学分；2026版PDF第15页“数据统计与分析”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ib1b142eb0253f5741874",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C028"
+      ],
+      "newCourseIds": [
+        "2026-C030"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第27页“数值分析”2学分；2026版PDF第15页“数值分析”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ibd20c58d5ec8cdce1956",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C036"
+      ],
+      "newCourseIds": [
+        "2026-C040"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第28页“就业指导”0.5学分；2026版PDF第16页“就业指导”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I901b85589316d6e32d3c",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C037"
+      ],
+      "newCourseIds": [
+        "2026-C042"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第28页“C语言程序设计A”4学分；2026版PDF第16页“C语言程序设计A”4学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I5fa6e66331e8c5db1fdc",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C038"
+      ],
+      "newCourseIds": [
+        "2026-C043"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第28页“数据结构”4学分；2026版PDF第16页“数据结构”4学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I81798215eb0698f148c8",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C039"
+      ],
+      "newCourseIds": [
+        "2026-C044"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第28页“操作系统原理B”3学分；2026版PDF第16页“操作系统原理B”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I6ffa357eaf05d75a846c",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C040"
+      ],
+      "newCourseIds": [
+        "2026-C045"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第28页“计算机网络C”3学分；2026版PDF第16页“计算机网络C”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I6b60c498b9047373ffa6",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C042"
+      ],
+      "newCourseIds": [
+        "2026-C046"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第29页“数据库原理及应用A”3.5学分；2026版PDF第17页“数据库原理及应用A”3.5学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I1af9b2ae7d53f845c9c5",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C043"
+      ],
+      "newCourseIds": [
+        "2026-C047"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第29页“计算机组成原理A”4.5学分；2026版PDF第17页“计算机组成原理A”4.5学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I8b5c2e6818f04dda4008",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C045"
+      ],
+      "newCourseIds": [
+        "2026-C041"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第29页“数字电路与逻辑设计B”4学分；2026版PDF第16页“数字电路与逻辑设计B”4学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ib437da70d6eaf5bdaf01",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C047"
+      ],
+      "newCourseIds": [
+        "2026-C049"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第29页“软件工程”3学分；2026版PDF第17页“软件工程”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I70b38f29cf97ea635bd3",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C054"
+      ],
+      "newCourseIds": [
+        "2026-C052"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第29页“计算机体系结构”3学分；2026版PDF第17页“计算机体系结构”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I9a8fc00b37f8dc236713",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C055"
+      ],
+      "newCourseIds": [
+        "2026-C056"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第29页“编译技术”2学分；2026版PDF第17页“编译技术”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I7cacec2ff97cf90aa872",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C057"
+      ],
+      "newCourseIds": [
+        "2026-C060"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第29页“数字图像处理”2学分；2026版PDF第18页“数字图像处理”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I6da3d9216d968397adb0",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C059"
+      ],
+      "newCourseIds": [
+        "2026-C058"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第30页“软件测试技术”2学分；2026版PDF第18页“软件测试技术”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I107910616771ea55ae28",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C060"
+      ],
+      "newCourseIds": [
+        "2026-C061"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第30页“工程实践1”2.5学分；2026版PDF第18页“工程实践1”2.5学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I884191ca8b9cb42fc522",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C061"
+      ],
+      "newCourseIds": [
+        "2026-C062"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第30页“工程实践2A”2学分；2026版PDF第18页“工程实践2A”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I7680cb45645f2c6cf33a",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C062"
+      ],
+      "newCourseIds": [
+        "2026-C063"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第30页“工程实践3A”2学分；2026版PDF第18页“工程实践3A”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I6a0dfcadd79055534866",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C063"
+      ],
+      "newCourseIds": [
+        "2026-C064"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第30页“工程实践4A”2学分；2026版PDF第18页“工程实践4A”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I09c3e15eee19267751b8",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C064"
+      ],
+      "newCourseIds": [
+        "2026-C065"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第30页“毕业实习”4学分；2026版PDF第18页“毕业实习”4学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I3941f869d52dbe1c5f21",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C065"
+      ],
+      "newCourseIds": [
+        "2026-C066"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第30页“毕业设计（论文）”14学分；2026版PDF第18页“毕业设计（论文）”14学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ied620847fb05147d5c93",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C070"
+      ],
+      "newCourseIds": [
+        "2026-C071"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第30页“计算机视觉”2学分；2026版PDF第19页“计算机视觉”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ifd36455619122e143ede",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C072"
+      ],
+      "newCourseIds": [
+        "2026-C067"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第30页“经典算法的设计与实现”2学分；2026版PDF第18页“经典算法的设计与实现”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "If65972d1f123720ad2c5",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C077"
+      ],
+      "newCourseIds": [
+        "2026-C074"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第31页“面向信息技术的沟通与写作”1学分；2026版PDF第19页“面向信息技术的沟通与写作”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Idb68e940f56bf23041aa",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "2022-C079"
+      ],
+      "newCourseIds": [
+        "2026-C073"
+      ],
+      "status": "INFERRED",
+      "confidence": "HIGH",
+      "evidence": "两版课程中文名称一致，按同一课程的跨版记录对应；代码、学分、学期及分组变化另行比较。 记录依据：2022版PDF第31页“Python程序设计”2学分；2026版PDF第19页“Python程序设计”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I30bb4ce4fc969ed95ad3",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "REMOVED",
+      "oldCourseIds": [
+        "2022-C044"
+      ],
+      "newCourseIds": [],
+      "status": "INFERRED",
+      "confidence": "LOW",
+      "evidence": "旧版具体课程表列有该条目，新版未发现足够依据建立对应，暂归为目录移除；可能存在内容融入其他课程，不推断教学内容取消。 记录依据：2022版PDF第29页“电子技术基础”3学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ic5e683b4065ca5333e5b",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "REMOVED",
+      "oldCourseIds": [
+        "2022-C050"
+      ],
+      "newCourseIds": [],
+      "status": "INFERRED",
+      "confidence": "LOW",
+      "evidence": "旧版具体课程表列有该条目，新版未发现足够依据建立对应，暂归为目录移除；可能存在内容融入其他课程，不推断教学内容取消。 记录依据：2022版PDF第29页“Web前端编程”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I3e1a12b38da086e828b9",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "REMOVED",
+      "oldCourseIds": [
+        "2022-C051"
+      ],
+      "newCourseIds": [],
+      "status": "INFERRED",
+      "confidence": "LOW",
+      "evidence": "旧版具体课程表列有该条目，新版未发现足够依据建立对应，暂归为目录移除；可能存在内容融入其他课程，不推断教学内容取消。 记录依据：2022版PDF第29页“专业前沿”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ic693f4aebf2ff051055b",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "REMOVED",
+      "oldCourseIds": [
+        "2022-C073"
+      ],
+      "newCourseIds": [],
+      "status": "INFERRED",
+      "confidence": "LOW",
+      "evidence": "旧版具体课程表列有该条目，新版未发现足够依据建立对应，暂归为目录移除；可能存在内容融入其他课程，不推断教学内容取消。 记录依据：2022版PDF第30页“信息安全基础”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I39b0eaa69e853952b49b",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "REMOVED",
+      "oldCourseIds": [
+        "2022-C074"
+      ],
+      "newCourseIds": [],
+      "status": "INFERRED",
+      "confidence": "LOW",
+      "evidence": "旧版具体课程表列有该条目，新版未发现足够依据建立对应，暂归为目录移除；可能存在内容融入其他课程，不推断教学内容取消。 记录依据：2022版PDF第30页“基于Andriod的移动终端编程”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Id646d1aac4cd13dee725",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "REMOVED",
+      "oldCourseIds": [
+        "2022-C075"
+      ],
+      "newCourseIds": [],
+      "status": "INFERRED",
+      "confidence": "LOW",
+      "evidence": "旧版具体课程表列有该条目，新版未发现足够依据建立对应，暂归为目录移除；可能存在内容融入其他课程，不推断教学内容取消。 记录依据：2022版PDF第30页“基于IOS的移动终端编程”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I7511b3ace00001a1f13d",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "REMOVED",
+      "oldCourseIds": [
+        "2022-C076"
+      ],
+      "newCourseIds": [],
+      "status": "INFERRED",
+      "confidence": "LOW",
+      "evidence": "旧版具体课程表列有该条目，新版未发现足够依据建立对应，暂归为目录移除；可能存在内容融入其他课程，不推断教学内容取消。 记录依据：2022版PDF第31页“现代操作系统”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I3dc4906e4346e0d8f9e7",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C038"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第15页“国家安全教育”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I1d10bb4847911b1595cb",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C039"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第15页“大学生心理健康”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I540ba2e9156c6f960480",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C051"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第17页“人工智能伦理”1学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ie73f90c4c68f1db97ed6",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C069"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第18页“软硬件协同设计”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I01e695eea866abc16414",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C070"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第19页“软硬件协同开发实践项目”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I5e836fd44821b82cbd16",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C075"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第19页“无人机飞行导论”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Iaa0d60e930d9fe543851",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C076"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第19页“具身智能”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Ib6c32224bcf59a469b9c",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C077"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第19页“脑机接口”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I9da067b62b6593acc604",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C078"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第19页“生成式人工智能AIGC”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I6fcf6fcf6e1f4636c7e0",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C080"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第19页“深度学习基础与实践”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "I29c3f54972c3e5ebfc55",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C081"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第19页“AI+行业案例课程”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    },
+    {
+      "id": "Iaa77fa1788c8c8007ede",
+      "oldPlanId": "2022",
+      "newPlanId": "2026",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "2026-C082"
+      ],
+      "status": "INFERRED",
+      "confidence": "MEDIUM",
+      "evidence": "新版具体课程表出现独立条目，旧版未发现足够依据建立对应，暂归为目录新增；不等于相关内容在旧版教学中从未出现。 记录依据：2026版PDF第19页“大模型技术与实践”2学分",
+      "note": "系统基于已提供材料推断；可编辑、确认或撤销，不代表教师逐项认定。"
+    }
+  ]
+}

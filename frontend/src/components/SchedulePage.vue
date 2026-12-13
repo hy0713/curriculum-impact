@@ -1,0 +1,318 @@
+<script setup>
+import { ref, computed, watch } from 'vue'
+import { api } from '../api'
+import { s, courses, course, selected, move, action, scheduleRequest, notify, coursePlans } from '../store'
+import { periods } from '../domain'
+import { cleanCreditOverrides } from '../credits'
+import ScheduleBoard from './ScheduleBoard.vue'
+import TimetablePanel from './TimetablePanel.vue'
+import RepairPanel from './RepairPanel.vue'
+import ComparisonPanel from './ComparisonPanel.vue'
+const moveId = ref(s.preflightId),
+  targetSemester = ref('4'),
+  targetPeriod = ref('SECOND'),
+  name = ref(''),
+  view = ref('introduced')
+const shownCourses = computed(() => s.preview?.courses || courses(s.boardPlanId))
+const findings = computed(() => s.preview?.[view.value] || [])
+const availableScenarios = computed(() => s.scenarios.filter((x) => x.planId === s.boardPlanId))
+async function save() {
+  await action(async () => {
+    await api('/scenarios', { name: name.value, request: scheduleRequest() })
+    s.scenarios = await api('/scenarios')
+    name.value = ''
+  }, '试调方案已保存，原始培养方案未被覆盖')
+}
+function loadScenario(scenario) {
+  const r = JSON.parse(scenario.payload)
+  const planCourses = courses(r.planId)
+  const hasCourse = (id) => course(id)?.planId === r.planId
+  const selectedIds = (r.selectedIds || []).filter(hasCourse)
+  const timetable = (r.timetable || []).filter((entry) => hasCourse(entry?.courseId))
+  const savedOverrides = r.semesterOverrides || {}
+  const validOverrides = cleanCreditOverrides(planCourses, savedOverrides)
+  s.boardPlanId = r.planId
+  s.moves = (r.moves || []).filter((move) => {
+    const current = course(move.courseId)
+    return current?.planId === r.planId && (current.semester !== move.semester || current.period !== move.period)
+  })
+  s.timetables[r.planId] = timetable
+  if (r.planId === s.request.oldPlanId) s.request.oldSelectedIds = selectedIds
+  else s.request.newSelectedIds = selectedIds
+  s.request.semesterOverrides = {
+    ...Object.fromEntries(
+      Object.entries(s.request.semesterOverrides).filter(([id]) => course(id)?.planId !== r.planId),
+    ),
+    ...validOverrides,
+  }
+  s.request.allowSameSemesterHalves = r.allowSameSemesterHalves
+  s.preflightId = ''
+  moveId.value = ''
+  const staleAllocations = Object.keys(savedOverrides).length !== Object.keys(validOverrides).length
+  notify(
+    staleAllocations ? '已载入试调；已跳过与当前开课学期不一致的学分归属' : '已载入试调设置，依据当前原始数据重新计算',
+  )
+}
+function switchPlan() {
+  s.moves = []
+  s.preview = null
+  s.preflightId = ''
+  s.preflight = null
+  moveId.value = ''
+}
+function selectCard(id) {
+  moveId.value = id
+  const c = shownCourses.value.find((x) => x.id === id)
+  if (c && /^[1-8]$/.test(c.semester)) targetSemester.value = c.semester
+  targetPeriod.value = c?.period || 'UNKNOWN'
+}
+const errorCount = computed(() => s.preview?.afterConflicts.filter((c) => c.severity === 'ERROR').length || 0)
+watch(moveId, (id) => (s.preflightId = id))
+watch(
+  () => s.preflightId,
+  (id) => {
+    if (id && id !== moveId.value) moveId.value = id
+  },
+)
+const destination = computed(() =>
+  s.preflight?.placements.find((x) => x.semester === targetSemester.value && x.period === targetPeriod.value),
+)
+</script>
+<template>
+  <div class="page-title">
+    <div>
+      <span class="eyebrow">INTERACTIVE CURRICULUM PLANNER</span>
+      <h1>
+        课程试调表
+        <span class="beta-label">实时校验</span>
+      </h1>
+      <p>拖动课程到目标学期与时间段，立即比较先修安排和学期负担。</p>
+    </div>
+    <select v-model="s.boardPlanId" aria-label="试调版本" @change="switchPlan">
+      <option v-for="p in coursePlans" :key="p.id" :value="p.id">{{ p.name }}</option>
+    </select>
+  </div>
+  <p v-if="s.previewError && !s.error" role="alert" class="notice error">
+    {{ s.previewError }} 当前试调结果不可用，修正后会重新计算。
+  </p>
+  <p v-if="s.preflightError && !s.error" role="alert" class="notice error">
+    {{ s.preflightError }} 位置预检结果不可用。
+  </p>
+  <div class="notice info">
+    先修关系依据方案附表，导师已同意直接采用。当前为试调状态，保留原始方案；未绑定先修项
+    {{ s.preview?.unresolved || 0 }} 条，不参与当前校验。
+  </div>
+  <section class="panel planner-controls">
+    <div class="form-grid">
+      <label class="grow">
+        调整课程
+        <select v-model="moveId" aria-label="调整课程">
+          <option value="">选择一门课程，也可直接拖动卡片</option>
+          <option v-for="c in courses(s.boardPlanId)" :key="c.id" :value="c.id">{{ c.name }}</option>
+        </select>
+      </label>
+      <label>
+        目标学期
+        <select v-model="targetSemester" aria-label="目标学期">
+          <option v-for="i in 8" :key="i" :value="String(i)">第{{ i }}学期</option>
+        </select>
+      </label>
+      <label>
+        行课时间
+        <select v-model="targetPeriod" aria-label="目标行课时间">
+          <option v-for="(v, k) in periods" :key="k" :value="k">{{ v }}</option>
+        </select>
+      </label>
+      <button
+        class="primary align-end"
+        :disabled="!moveId || s.previewBusy"
+        @click="move(moveId, targetSemester, targetPeriod)"
+      >
+        应用试调
+      </button>
+      <button class="secondary align-end" :disabled="!s.moves.length" @click="s.moves = []">撤销全部试调</button>
+    </div>
+    <div class="toolbar rule-toolbar">
+      <label class="inline">
+        <input v-model="s.request.allowSameSemesterHalves" type="checkbox" />
+        允许同学期上半 → 下半
+      </label>
+      <span class="small muted">分析规则可切换，具体执行细则待教师确认</span>
+      <button class="link push" @click="s.page = 'credits'">选择方向与选修课 →</button>
+    </div>
+  </section>
+  <div class="planner-metrics">
+    <article>
+      <span>已调整课程</span>
+      <strong>{{ s.moves.length }}</strong>
+    </article>
+    <article>
+      <span>新增问题</span>
+      <strong :class="{ 'text-danger': s.preview?.introduced.length }">{{ s.preview?.introduced.length || 0 }}</strong>
+    </article>
+    <article>
+      <span>已消除问题</span>
+      <strong class="text-success">{{ s.preview?.resolved.length || 0 }}</strong>
+    </article>
+    <article>
+      <span>试调后规则冲突</span>
+      <strong>{{ errorCount }}</strong>
+    </article>
+    <article class="wide">
+      <span>已分配学分</span>
+      <strong>
+        {{ s.preview?.beforeCredits.total || 0 }}
+        <small>→</small>
+        {{ s.preview?.afterCredits.total || 0 }}
+      </strong>
+    </article>
+  </div>
+  <section class="panel board-panel">
+    <div class="section-heading">
+      <h2>八学期课程安排</h2>
+      <span class="status-pill" :class="{ working: s.previewBusy }">
+        {{ s.previewBusy ? '正在重新校验…' : s.previewError ? '校验失败' : '当前结果已更新' }}
+      </span>
+    </div>
+    <div class="preflight-guide">
+      <span class="legend-dot green"></span>
+      绿：已知先修可考虑
+      <span class="legend-dot amber"></span>
+      黄：需核实
+      <span class="legend-dot red"></span>
+      红：存在先修冲突
+      <span class="push">
+        {{
+          s.preflightBusy
+            ? '正在预检所有位置…'
+            : s.preflight
+              ? '已选课程，悬停位置查看原因'
+              : '点击卡片或选择课程，先查看可考虑位置'
+        }}
+      </span>
+    </div>
+    <p v-if="s.preflight" class="small muted preflight-scope">{{ s.preflight.scope }}</p>
+    <p v-if="destination && !s.preflightBusy" class="placement-result" :class="destination.state">
+      当前表单目标：{{ destination.reasons.join(' ') }}
+    </p>
+    <ScheduleBoard
+      :courses="shownCourses"
+      :moves="s.moves"
+      :selected-ids="selected(s.boardPlanId)"
+      :busy="s.previewBusy"
+      :preflight="s.preflight"
+      :preflight-busy="s.preflightBusy"
+      @move="move"
+      @select="selectCard"
+    />
+  </section>
+  <section v-if="s.preview" class="panel">
+    <div class="section-heading">
+      <h2>试调前后学期学分</h2>
+      <span class="small muted">按当前修读选择；区间课程未分配时不计入合计</span>
+    </div>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead>
+          <tr>
+            <th>学期</th>
+            <th v-for="i in 8" :key="i">第{{ i }}学期</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>原方案</th>
+            <td v-for="c in s.preview.beforeCredits.semesters" :key="c.semester">{{ c.credits }}</td>
+          </tr>
+          <tr>
+            <th>试调后</th>
+            <td
+              v-for="(c, i) in s.preview.afterCredits.semesters"
+              :key="c.semester"
+              :class="{ 'changed-cell': c.credits !== s.preview.beforeCredits.semesters[i].credits }"
+            >
+              {{ c.credits }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <div class="two-columns">
+    <section class="panel">
+      <div class="section-heading">
+        <h2>实时检查结果</h2>
+        <select v-model="view" aria-label="试调检查结果类型">
+          <option value="introduced">新增问题（{{ s.preview?.introduced.length || 0 }}）</option>
+          <option value="resolved">已消除问题（{{ s.preview?.resolved.length || 0 }}）</option>
+          <option value="afterConflicts">试调后全部（{{ s.preview?.afterConflicts.length || 0 }}）</option>
+          <option value="beforeConflicts">原方案全部（{{ s.preview?.beforeConflicts.length || 0 }}）</option>
+        </select>
+      </div>
+      <p v-if="!findings.length" class="empty">当前分类没有检查项。没有新增问题不代表整个安排已完成全面验证。</p>
+      <article v-for="f in findings" :key="`${f.id}-${f.severity}`" class="finding">
+        <span class="badge" :class="f.severity === 'ERROR' ? 'REMOVED' : 'PENDING'">
+          {{ f.severity === 'ERROR' ? '规则冲突' : '时间待核实' }}
+        </span>
+        <p>{{ f.message }}</p>
+        <small>{{ f.source }} {{ f.sourcePage ? `第${f.sourcePage}页` : '' }}</small>
+      </article>
+    </section>
+    <section class="panel">
+      <h2>可能受影响的后续课程</h2>
+      <p class="small muted">展示每个已调整课程到后续课程的一条最短路径。下游可达与实际顺序冲突分别判断。</p>
+      <p v-if="!s.preview?.affected.length" class="empty">调整课程后，这里显示已绑定关系中的下游路径。</p>
+      <article v-for="(n, i) in s.preview?.affected || []" :key="`${i}-${n.courseId}`" class="path-card">
+        <strong>{{ n.name }}</strong>
+        <p class="path">{{ n.pathNames.join(' → ') }}</p>
+        <p class="small muted">{{ n.reason }}</p>
+        <span v-if="n.orderConflict" class="badge REMOVED">当前存在规则冲突</span>
+      </article>
+    </section>
+  </div>
+  <RepairPanel />
+  <TimetablePanel />
+  <section class="panel">
+    <div class="section-heading">
+      <h2>保存试调方案</h2>
+      <span class="small muted">保存调整记录、时间表与规则，载入时基于当前原方案重新计算</span>
+    </div>
+    <div class="toolbar">
+      <input v-model="name" class="grow" placeholder="例如：Python调整至第2学期下半" aria-label="试调方案名称" />
+      <button
+        class="primary"
+        :disabled="
+          !name.trim() ||
+          (!s.moves.length && !(s.timetables[s.boardPlanId] || []).length) ||
+          s.busy ||
+          s.previewBusy ||
+          !!s.previewError
+        "
+        @click="save"
+      >
+        保存本次试调
+      </button>
+    </div>
+    <div v-if="availableScenarios.length" class="scenario-list">
+      <article v-for="item in availableScenarios" :key="item.id">
+        <div>
+          <strong>{{ item.name }}</strong>
+          <small>{{ item.createdAt.replace('T', ' ').slice(0, 19) }}</small>
+        </div>
+        <button class="secondary" @click="loadScenario(item)">载入</button>
+        <button
+          class="ghost danger"
+          @click="
+            action(async () => {
+              await api(`/scenarios/${item.id}`, undefined, 'DELETE')
+              s.scenarios = await api('/scenarios')
+            }, '试调记录已删除')
+          "
+        >
+          删除
+        </button>
+      </article>
+    </div>
+  </section>
+  <ComparisonPanel />
+</template>

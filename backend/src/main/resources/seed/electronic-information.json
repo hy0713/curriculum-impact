@@ -1,0 +1,4738 @@
+{
+  "plans": [
+    {
+      "id": "EIS-2022",
+      "name": "电子信息科学与技术 2022版",
+      "major": "电子信息科学与技术",
+      "versionLabel": "2022",
+      "source": "电子工程学院｜电子信息科学与技术专业-2022版本科人才培养方案.pdf",
+      "graduationCredits": 166,
+      "directionRule": "天线、电路方向二选一，每方向6学分；另一方向课程可计入专业任选。专业任选至少4学分，创新创业课程至少2学分。 通识选修共7学分，包含人生规划与职前教育、就业指导两门必选课程。创新创业实践4学分、个性化自主学习1学分，均按模块认定。课程清单和学期统计按附表3具体课程记录。"
+    },
+    {
+      "id": "EIS-2024",
+      "name": "电子信息科学与技术 2024版",
+      "major": "电子信息科学与技术",
+      "versionLabel": "2024",
+      "source": "电子工程学院｜电子信息科学与技术专业-2024版本科人才培养方案.pdf",
+      "graduationCredits": 169.5,
+      "directionRule": "天线、电路方向二选一，每方向6学分；另一方向课程可计入专业任选。专业任选至少4学分，创新创业课程至少2学分。 通识选修共7学分，包含人生规划与职前教育、就业指导两门必选课程。创新创业实践4学分、个性化自主学习1学分，均按模块认定。课程清单和学期统计按附表3具体课程记录。 附表3按数学与自然科学、工程基础及专业、工程实践与毕业设计、人文社会科学类通识教育四部分列课程。"
+    }
+  ],
+  "courses": [
+    {
+      "id": "EIS-2022-MA010A",
+      "planId": "EIS-2022",
+      "code": "MA010A",
+      "name": "思想道德与法治",
+      "credits": 3.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MA002A",
+      "planId": "EIS-2022",
+      "code": "MA002A",
+      "name": "中国近现代史纲要",
+      "credits": 3.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MA003A",
+      "planId": "EIS-2022",
+      "code": "MA003A",
+      "name": "马克思主义基本原理",
+      "credits": 3.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MA004A",
+      "planId": "EIS-2022",
+      "code": "MA004A",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "credits": 3.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MA005A",
+      "planId": "EIS-2022",
+      "code": "MA005A",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "credits": 3.0,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MA006A",
+      "planId": "EIS-2022",
+      "code": "MA006A",
+      "name": "形势与政策1",
+      "credits": 0.5,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MA007A",
+      "planId": "EIS-2022",
+      "code": "MA007A",
+      "name": "形势与政策2",
+      "credits": 0.5,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MA008A",
+      "planId": "EIS-2022",
+      "code": "MA008A",
+      "name": "形势与政策3",
+      "credits": 0.5,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MA009A",
+      "planId": "EIS-2022",
+      "code": "MA009A",
+      "name": "形势与政策4",
+      "credits": 0.5,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-FL001A",
+      "planId": "EIS-2022",
+      "code": "FL001A",
+      "name": "大学英语1",
+      "credits": 3.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 外语类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-FL002A",
+      "planId": "EIS-2022",
+      "code": "FL002A",
+      "name": "大学英语2",
+      "credits": 3.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 外语类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-FL005A",
+      "planId": "EIS-2022",
+      "code": "FL005A",
+      "name": "跨文化英语",
+      "credits": 2.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 外语类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-FL006A",
+      "planId": "EIS-2022",
+      "code": "FL006A",
+      "name": "科技英语",
+      "credits": 2.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 外语类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-OT009A",
+      "planId": "EIS-2022",
+      "code": "OT009A",
+      "name": "军事技能",
+      "credits": 1.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-OT010A",
+      "planId": "EIS-2022",
+      "code": "OT010A",
+      "name": "军事理论",
+      "credits": 1.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-SP001A",
+      "planId": "EIS-2022",
+      "code": "SP001A",
+      "name": "体育1",
+      "credits": 1.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-SP002A",
+      "planId": "EIS-2022",
+      "code": "SP002A",
+      "name": "体育2",
+      "credits": 1.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-SP003A",
+      "planId": "EIS-2022",
+      "code": "SP003A",
+      "name": "体育3",
+      "credits": 1.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-SP004A",
+      "planId": "EIS-2022",
+      "code": "SP004A",
+      "name": "体育4",
+      "credits": 1.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-SP005A",
+      "planId": "EIS-2022",
+      "code": "SP005A",
+      "name": "体育5",
+      "credits": 0.5,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-SP006A",
+      "planId": "EIS-2022",
+      "code": "SP006A",
+      "name": "体育6",
+      "credits": 0.5,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MS001B",
+      "planId": "EIS-2022",
+      "code": "MS001B",
+      "name": "高等数学1B",
+      "credits": 4.5,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 数理基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MS002B",
+      "planId": "EIS-2022",
+      "code": "MS002B",
+      "name": "高等数学2B",
+      "credits": 5.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 数理基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MS003B",
+      "planId": "EIS-2022",
+      "code": "MS003B",
+      "name": "线性代数B",
+      "credits": 3.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 数理基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MS004B",
+      "planId": "EIS-2022",
+      "code": "MS004B",
+      "name": "概率论与数理统计B",
+      "credits": 3.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 数理基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-MS022A",
+      "planId": "EIS-2022",
+      "code": "MS022A",
+      "name": "工程数学",
+      "credits": 2.5,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 数理基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-PS002A",
+      "planId": "EIS-2022",
+      "code": "PS002A",
+      "name": "大学物理1A",
+      "credits": 3.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 数理基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-PS004A",
+      "planId": "EIS-2022",
+      "code": "PS004A",
+      "name": "大学物理2A",
+      "credits": 3.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 数理基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-PS005A",
+      "planId": "EIS-2022",
+      "code": "PS005A",
+      "name": "大学物理实验1",
+      "credits": 1.5,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 数理基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-PS006A",
+      "planId": "EIS-2022",
+      "code": "PS006A",
+      "name": "大学物理实验2",
+      "credits": 1.5,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 数理基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-CS001A2022",
+      "planId": "EIS-2022",
+      "code": "CS001A2022",
+      "name": "大学计算机基础",
+      "credits": 2.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 计算机基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-OT003A2022",
+      "planId": "EIS-2022",
+      "code": "OT003A2022",
+      "name": "创新创业教育基础",
+      "credits": 1.0,
+      "semester": "2-5",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE_INNOVATION",
+      "module": "通识教育课程 / 创新创业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": "原表列作必修模块；四门课程中修读至少2学分"
+    },
+    {
+      "id": "EIS-2022-OT004A2022",
+      "planId": "EIS-2022",
+      "code": "OT004A2022",
+      "name": "TRIZ创新方法",
+      "credits": 1.0,
+      "semester": "2-5",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE_INNOVATION",
+      "module": "通识教育课程 / 创新创业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": "原表列作必修模块；四门课程中修读至少2学分"
+    },
+    {
+      "id": "EIS-2022-OT005A2022",
+      "planId": "EIS-2022",
+      "code": "OT005A2022",
+      "name": "创业培训",
+      "credits": 1.0,
+      "semester": "2-5",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE_INNOVATION",
+      "module": "通识教育课程 / 创新创业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": "原表列作必修模块；四门课程中修读至少2学分"
+    },
+    {
+      "id": "EIS-2022-OT006A2022",
+      "planId": "EIS-2022",
+      "code": "OT006A2022",
+      "name": "创新、发明与知识产权实务",
+      "credits": 1.0,
+      "semester": "2-5",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE_INNOVATION",
+      "module": "通识教育课程 / 创新创业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": "原表列作必修模块；四门课程中修读至少2学分"
+    },
+    {
+      "id": "EIS-2022-OT011A",
+      "planId": "EIS-2022",
+      "code": "OT011A",
+      "name": "劳动教育课程",
+      "credits": 1.0,
+      "semester": "1-6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "通识教育课程 / 劳动教育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-CS002B",
+      "planId": "EIS-2022",
+      "code": "CS002B",
+      "name": "C语言程序设计B",
+      "credits": 4.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI013C",
+      "planId": "EIS-2022",
+      "code": "EI013C",
+      "name": "数据结构与算法设计C",
+      "credits": 2.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI101A",
+      "planId": "EIS-2022",
+      "code": "EI101A",
+      "name": "工程导论",
+      "credits": 2.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI009A",
+      "planId": "EIS-2022",
+      "code": "EI009A",
+      "name": "电路分析基础A",
+      "credits": 5.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI002A",
+      "planId": "EIS-2022",
+      "code": "EI002A",
+      "name": "模拟电子技术A",
+      "credits": 5.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI004A",
+      "planId": "EIS-2022",
+      "code": "EI004A",
+      "name": "数字电路与逻辑设计A",
+      "credits": 5.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI001A",
+      "planId": "EIS-2022",
+      "code": "EI001A",
+      "name": "微处理器与微计算机系统A",
+      "credits": 5.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI007A",
+      "planId": "EIS-2022",
+      "code": "EI007A",
+      "name": "信号与系统A",
+      "credits": 4.0,
+      "semester": "4",
+      "period": "FIRST",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI008A",
+      "planId": "EIS-2022",
+      "code": "EI008A",
+      "name": "电磁场与电磁波A",
+      "credits": 3.5,
+      "semester": "5",
+      "period": "FIRST",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI010B",
+      "planId": "EIS-2022",
+      "code": "EI010B",
+      "name": "通信电子线路B",
+      "credits": 3.0,
+      "semester": "4",
+      "period": "FIRST",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI006A",
+      "planId": "EIS-2022",
+      "code": "EI006A",
+      "name": "数字信号处理A",
+      "credits": 3.0,
+      "semester": "5",
+      "period": "FIRST",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI011B",
+      "planId": "EIS-2022",
+      "code": "EI011B",
+      "name": "现代通信原理B",
+      "credits": 3.0,
+      "semester": "6",
+      "period": "FIRST",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EE002B",
+      "planId": "EIS-2022",
+      "code": "EE002B",
+      "name": "工程制图B",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EE001B",
+      "planId": "EIS-2022",
+      "code": "EE001B",
+      "name": "金工实习B",
+      "credits": 1.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-CS357A",
+      "planId": "EIS-2022",
+      "code": "CS357A",
+      "name": "软件综合设计",
+      "credits": 1.0,
+      "semester": "4",
+      "period": "SECOND",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI202A",
+      "planId": "EIS-2022",
+      "code": "EI202A",
+      "name": "电子综合设计",
+      "credits": 3.0,
+      "semester": "5",
+      "period": "FIRST",
+      "selectionGroup": "REQUIRED",
+      "module": "学科基础类课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI121A",
+      "planId": "EIS-2022",
+      "code": "EI121A",
+      "name": "微波技术与天线",
+      "credits": 3.5,
+      "semester": "5",
+      "period": "SECOND",
+      "selectionGroup": "REQUIRED",
+      "module": "专业课程 / 专业方向必修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI122A",
+      "planId": "EIS-2022",
+      "code": "EI122A",
+      "name": "射频电路（双语）",
+      "credits": 3.0,
+      "semester": "5",
+      "period": "SECOND",
+      "selectionGroup": "REQUIRED",
+      "module": "专业课程 / 专业方向必修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI123A",
+      "planId": "EIS-2022",
+      "code": "EI123A",
+      "name": "微波电路EDA",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "FIRST",
+      "selectionGroup": "REQUIRED",
+      "module": "专业课程 / 专业方向必修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI124A",
+      "planId": "EIS-2022",
+      "code": "EI124A",
+      "name": "微波测量技术",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "FIRST",
+      "selectionGroup": "REQUIRED",
+      "module": "专业课程 / 专业方向必修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI204",
+      "planId": "EIS-2022",
+      "code": "EI204",
+      "name": "科创工程实践",
+      "credits": 4.0,
+      "semester": "3-6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "专业课程 / 专业方向必修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI205A",
+      "planId": "EIS-2022",
+      "code": "EI205A",
+      "name": "毕业实习",
+      "credits": 2.0,
+      "semester": "7",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "专业课程 / 专业方向必修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": "原表行课时间段：小学期"
+    },
+    {
+      "id": "EIS-2022-EI206A",
+      "planId": "EIS-2022",
+      "code": "EI206A",
+      "name": "毕业论文（设计）",
+      "credits": 10.0,
+      "semester": "7-8",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "专业课程 / 专业方向必修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": "附表3与附表4均写“7，8”，按连续两学期记录，学分归属待分配。"
+    },
+    {
+      "id": "EIS-2022-EI108B",
+      "planId": "EIS-2022",
+      "code": "EI108B",
+      "name": "气象雷达原理与系统B",
+      "credits": 3.0,
+      "semester": "6",
+      "period": "FIRST",
+      "selectionGroup": "DIR_ANTENNA",
+      "module": "专业课程 / 天线方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI125A",
+      "planId": "EIS-2022",
+      "code": "EI125A",
+      "name": "天线与电波传播",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "FIRST",
+      "selectionGroup": "DIR_ANTENNA",
+      "module": "专业课程 / 天线方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI207A",
+      "planId": "EIS-2022",
+      "code": "EI207A",
+      "name": "电磁仿真设计",
+      "credits": 1.0,
+      "semester": "7",
+      "period": "FIRST",
+      "selectionGroup": "DIR_ANTENNA",
+      "module": "专业课程 / 天线方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 14,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI126A",
+      "planId": "EIS-2022",
+      "code": "EI126A",
+      "name": "频率合成技术",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "FIRST",
+      "selectionGroup": "DIR_CIRCUIT",
+      "module": "专业课程 / 电路方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI127A",
+      "planId": "EIS-2022",
+      "code": "EI127A",
+      "name": "微波电路与器件",
+      "credits": 3.0,
+      "semester": "6",
+      "period": "FIRST",
+      "selectionGroup": "DIR_CIRCUIT",
+      "module": "专业课程 / 电路方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI208A",
+      "planId": "EIS-2022",
+      "code": "EI208A",
+      "name": "微波集成电路设计",
+      "credits": 1.0,
+      "semester": "7",
+      "period": "FIRST",
+      "selectionGroup": "DIR_CIRCUIT",
+      "module": "专业课程 / 电路方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI213",
+      "planId": "EIS-2022",
+      "code": "EI213",
+      "name": "信号分析系统的FPGA工程实践",
+      "credits": 1.0,
+      "semester": "7",
+      "period": "FIRST",
+      "selectionGroup": "ELECTIVE",
+      "module": "专业课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-CS013A",
+      "planId": "EIS-2022",
+      "code": "CS013A",
+      "name": "面向对象程序设计",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "FIRST",
+      "selectionGroup": "ELECTIVE",
+      "module": "专业课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-CS355A",
+      "planId": "EIS-2022",
+      "code": "CS355A",
+      "name": "Linux程序设计",
+      "credits": 2.0,
+      "semester": "5",
+      "period": "FIRST",
+      "selectionGroup": "ELECTIVE",
+      "module": "专业课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI104B",
+      "planId": "EIS-2022",
+      "code": "EI104B",
+      "name": "传感器与数据采集技术B",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "SECOND",
+      "selectionGroup": "ELECTIVE",
+      "module": "专业课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI110B",
+      "planId": "EIS-2022",
+      "code": "EI110B",
+      "name": "现场可编程门阵列设计B",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "FIRST",
+      "selectionGroup": "ELECTIVE",
+      "module": "专业课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI217",
+      "planId": "EIS-2022",
+      "code": "EI217",
+      "name": "嵌入式系统综合设计实践",
+      "credits": 1.0,
+      "semester": "7",
+      "period": "FIRST",
+      "selectionGroup": "ELECTIVE",
+      "module": "专业课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI128A",
+      "planId": "EIS-2022",
+      "code": "EI128A",
+      "name": "电磁兼容设计",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "SECOND",
+      "selectionGroup": "ELECTIVE",
+      "module": "专业课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-CS356A",
+      "planId": "EIS-2022",
+      "code": "CS356A",
+      "name": "python程序设计",
+      "credits": 2.0,
+      "semester": "5",
+      "period": "FIRST",
+      "selectionGroup": "ELECTIVE",
+      "module": "专业课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2022-EI120A",
+      "planId": "EIS-2022",
+      "code": "EI120A",
+      "name": "学科前沿讲座",
+      "credits": 1.0,
+      "semester": "1-4",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE",
+      "module": "专业课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2022版培养方案·附表3",
+      "sourcePage": 15,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MS001A",
+      "planId": "EIS-2024",
+      "code": "MS001A",
+      "name": "高等数学1A",
+      "credits": 4.5,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "数学与自然科学类课程 / 数学类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MS002A",
+      "planId": "EIS-2024",
+      "code": "MS002A",
+      "name": "高等数学2A",
+      "credits": 5.5,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "数学与自然科学类课程 / 数学类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MS003B",
+      "planId": "EIS-2024",
+      "code": "MS003B",
+      "name": "线性代数B",
+      "credits": 3.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "数学与自然科学类课程 / 数学类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MS004B",
+      "planId": "EIS-2024",
+      "code": "MS004B",
+      "name": "概率论与数理统计B",
+      "credits": 3.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "数学与自然科学类课程 / 数学类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MS022A",
+      "planId": "EIS-2024",
+      "code": "MS022A",
+      "name": "工程数学",
+      "credits": 2.5,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "数学与自然科学类课程 / 数学类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-PS002A",
+      "planId": "EIS-2024",
+      "code": "PS002A",
+      "name": "大学物理1A",
+      "credits": 3.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "数学与自然科学类课程 / 物理类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-PS004A",
+      "planId": "EIS-2024",
+      "code": "PS004A",
+      "name": "大学物理2A",
+      "credits": 3.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "数学与自然科学类课程 / 物理类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-PS005A",
+      "planId": "EIS-2024",
+      "code": "PS005A",
+      "name": "大学物理实验1",
+      "credits": 1.5,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "数学与自然科学类课程 / 物理类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-PS006A",
+      "planId": "EIS-2024",
+      "code": "PS006A",
+      "name": "大学物理实验2",
+      "credits": 1.5,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "数学与自然科学类课程 / 物理类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-CS002B",
+      "planId": "EIS-2024",
+      "code": "CS002B",
+      "name": "C语言程序设计B",
+      "credits": 4.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 工程基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI013C",
+      "planId": "EIS-2024",
+      "code": "EI013C",
+      "name": "数据结构与算法设计C",
+      "credits": 2.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 工程基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI101A",
+      "planId": "EIS-2024",
+      "code": "EI101A",
+      "name": "工程导论",
+      "credits": 2.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 工程基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EE002B",
+      "planId": "EIS-2024",
+      "code": "EE002B",
+      "name": "工程制图B",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 工程基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI009A",
+      "planId": "EIS-2024",
+      "code": "EI009A",
+      "name": "电路分析基础A",
+      "credits": 5.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI002A",
+      "planId": "EIS-2024",
+      "code": "EI002A",
+      "name": "模拟电子技术A",
+      "credits": 5.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI004A",
+      "planId": "EIS-2024",
+      "code": "EI004A",
+      "name": "数字电路与逻辑设计A",
+      "credits": 5.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI001A",
+      "planId": "EIS-2024",
+      "code": "EI001A",
+      "name": "微处理器与微计算机系统A",
+      "credits": 5.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI007A",
+      "planId": "EIS-2024",
+      "code": "EI007A",
+      "name": "信号与系统A",
+      "credits": 4.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI008A",
+      "planId": "EIS-2024",
+      "code": "EI008A",
+      "name": "电磁场与电磁波A",
+      "credits": 3.5,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI010B",
+      "planId": "EIS-2024",
+      "code": "EI010B",
+      "name": "通信电子线路B",
+      "credits": 3.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI006A",
+      "planId": "EIS-2024",
+      "code": "EI006A",
+      "name": "数字信号处理A",
+      "credits": 3.0,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI011B",
+      "planId": "EIS-2024",
+      "code": "EI011B",
+      "name": "现代通信原理B",
+      "credits": 3.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业基础类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI121A",
+      "planId": "EIS-2024",
+      "code": "EI121A",
+      "name": "微波技术与天线",
+      "credits": 3.5,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI122A",
+      "planId": "EIS-2024",
+      "code": "EI122A",
+      "name": "射频电路（双语）",
+      "credits": 3.0,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI123A",
+      "planId": "EIS-2024",
+      "code": "EI123A",
+      "name": "微波电路EDA",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI124A",
+      "planId": "EIS-2024",
+      "code": "EI124A",
+      "name": "微波测量技术",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI108B",
+      "planId": "EIS-2024",
+      "code": "EI108B",
+      "name": "气象雷达原理与系统B",
+      "credits": 3.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "DIR_ANTENNA",
+      "module": "工程基础类、专业基础类、专业类课程 / 天线方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI125A",
+      "planId": "EIS-2024",
+      "code": "EI125A",
+      "name": "天线与电波传播",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "DIR_ANTENNA",
+      "module": "工程基础类、专业基础类、专业类课程 / 天线方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI126A",
+      "planId": "EIS-2024",
+      "code": "EI126A",
+      "name": "频率合成技术",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "DIR_CIRCUIT",
+      "module": "工程基础类、专业基础类、专业类课程 / 电路方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI127A",
+      "planId": "EIS-2024",
+      "code": "EI127A",
+      "name": "微波电路与器件",
+      "credits": 3.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "DIR_CIRCUIT",
+      "module": "工程基础类、专业基础类、专业类课程 / 电路方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI213",
+      "planId": "EIS-2024",
+      "code": "EI213",
+      "name": "信号分析系统的FPGA工程实践",
+      "credits": 1.0,
+      "semester": "7",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-CS013A",
+      "planId": "EIS-2024",
+      "code": "CS013A",
+      "name": "面向对象程序设计",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-CS355A",
+      "planId": "EIS-2024",
+      "code": "CS355A",
+      "name": "Linux程序设计",
+      "credits": 2.0,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI104B",
+      "planId": "EIS-2024",
+      "code": "EI104B",
+      "name": "传感器与数据采集技术B",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI110B",
+      "planId": "EIS-2024",
+      "code": "EI110B",
+      "name": "现场可编程门阵列设计B",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI217",
+      "planId": "EIS-2024",
+      "code": "EI217",
+      "name": "嵌入式系统综合设计实践",
+      "credits": 1.0,
+      "semester": "7",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI128A",
+      "planId": "EIS-2024",
+      "code": "EI128A",
+      "name": "电磁兼容设计",
+      "credits": 2.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-CS356A",
+      "planId": "EIS-2024",
+      "code": "CS356A",
+      "name": "python程序设计",
+      "credits": 2.0,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI120A",
+      "planId": "EIS-2024",
+      "code": "EI120A",
+      "name": "学科前沿讲座",
+      "credits": 1.0,
+      "semester": "1-4",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE",
+      "module": "工程基础类、专业基础类、专业类课程 / 专业任选",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EE001B",
+      "planId": "EIS-2024",
+      "code": "EE001B",
+      "name": "金工实习B",
+      "credits": 1.0,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程实践与毕业设计（论文）",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-CS357A",
+      "planId": "EIS-2024",
+      "code": "CS357A",
+      "name": "软件综合设计",
+      "credits": 1.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程实践与毕业设计（论文）",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI202A",
+      "planId": "EIS-2024",
+      "code": "EI202A",
+      "name": "电子综合设计",
+      "credits": 3.0,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程实践与毕业设计（论文）",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI204",
+      "planId": "EIS-2024",
+      "code": "EI204",
+      "name": "科创工程实践",
+      "credits": 4.0,
+      "semester": "3-6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程实践与毕业设计（论文）",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI205A",
+      "planId": "EIS-2024",
+      "code": "EI205A",
+      "name": "毕业实习",
+      "credits": 2.0,
+      "semester": "7-8",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程实践与毕业设计（论文）",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI206A",
+      "planId": "EIS-2024",
+      "code": "EI206A",
+      "name": "毕业论文（设计）",
+      "credits": 10.0,
+      "semester": "7-8",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "工程实践与毕业设计（论文）",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI207A",
+      "planId": "EIS-2024",
+      "code": "EI207A",
+      "name": "电磁仿真设计",
+      "credits": 1.0,
+      "semester": "7",
+      "period": "UNKNOWN",
+      "selectionGroup": "DIR_ANTENNA",
+      "module": "工程实践与毕业设计（论文） / 天线方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-EI208A",
+      "planId": "EIS-2024",
+      "code": "EI208A",
+      "name": "微波集成电路设计",
+      "credits": 1.0,
+      "semester": "7",
+      "period": "UNKNOWN",
+      "selectionGroup": "DIR_CIRCUIT",
+      "module": "工程实践与毕业设计（论文） / 电路方向选修",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 12,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MA010A",
+      "planId": "EIS-2024",
+      "code": "MA010A",
+      "name": "思想道德与法治",
+      "credits": 3.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MA002A",
+      "planId": "EIS-2024",
+      "code": "MA002A",
+      "name": "中国近现代史纲要",
+      "credits": 3.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MA003A",
+      "planId": "EIS-2024",
+      "code": "MA003A",
+      "name": "马克思主义基本原理",
+      "credits": 3.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MA004A",
+      "planId": "EIS-2024",
+      "code": "MA004A",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "credits": 3.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MA005A",
+      "planId": "EIS-2024",
+      "code": "MA005A",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "credits": 3.0,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MA006A",
+      "planId": "EIS-2024",
+      "code": "MA006A",
+      "name": "形势与政策1",
+      "credits": 0.5,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MA007A",
+      "planId": "EIS-2024",
+      "code": "MA007A",
+      "name": "形势与政策2",
+      "credits": 0.5,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MA008A",
+      "planId": "EIS-2024",
+      "code": "MA008A",
+      "name": "形势与政策3",
+      "credits": 0.5,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-MA009A",
+      "planId": "EIS-2024",
+      "code": "MA009A",
+      "name": "形势与政策4",
+      "credits": 0.5,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 思想政治类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-FL001A",
+      "planId": "EIS-2024",
+      "code": "FL001A",
+      "name": "大学英语1",
+      "credits": 3.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 外语类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-FL002A",
+      "planId": "EIS-2024",
+      "code": "FL002A",
+      "name": "大学英语2",
+      "credits": 3.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 外语类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-FL005A",
+      "planId": "EIS-2024",
+      "code": "FL005A",
+      "name": "跨文化英语",
+      "credits": 2.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 外语类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-FL006A",
+      "planId": "EIS-2024",
+      "code": "FL006A",
+      "name": "科技英语",
+      "credits": 2.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 外语类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-OT009A",
+      "planId": "EIS-2024",
+      "code": "OT009A",
+      "name": "军事技能",
+      "credits": 1.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-OT010A",
+      "planId": "EIS-2024",
+      "code": "OT010A",
+      "name": "军事理论",
+      "credits": 1.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-SP001A",
+      "planId": "EIS-2024",
+      "code": "SP001A",
+      "name": "体育1",
+      "credits": 1.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-SP002A",
+      "planId": "EIS-2024",
+      "code": "SP002A",
+      "name": "体育2",
+      "credits": 1.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-SP003A",
+      "planId": "EIS-2024",
+      "code": "SP003A",
+      "name": "体育3",
+      "credits": 1.0,
+      "semester": "3",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-SP004A",
+      "planId": "EIS-2024",
+      "code": "SP004A",
+      "name": "体育4",
+      "credits": 1.0,
+      "semester": "4",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-SP005A",
+      "planId": "EIS-2024",
+      "code": "SP005A",
+      "name": "体育5",
+      "credits": 0.5,
+      "semester": "5",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-SP006A",
+      "planId": "EIS-2024",
+      "code": "SP006A",
+      "name": "体育6",
+      "credits": 0.5,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程 / 军事体育类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-OT003A2022",
+      "planId": "EIS-2024",
+      "code": "OT003A2022",
+      "name": "创新创业教育基础",
+      "credits": 1.0,
+      "semester": "2-5",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE_INNOVATION",
+      "module": "人文社会科学类通识教育课程 / 创新创业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": "原表列作必修模块；四门课程中修读至少2学分"
+    },
+    {
+      "id": "EIS-2024-OT004A2022",
+      "planId": "EIS-2024",
+      "code": "OT004A2022",
+      "name": "TRIZ创新方法",
+      "credits": 1.0,
+      "semester": "2-5",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE_INNOVATION",
+      "module": "人文社会科学类通识教育课程 / 创新创业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": "原表列作必修模块；四门课程中修读至少2学分"
+    },
+    {
+      "id": "EIS-2024-OT005A2022",
+      "planId": "EIS-2024",
+      "code": "OT005A2022",
+      "name": "创业培训",
+      "credits": 1.0,
+      "semester": "2-5",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE_INNOVATION",
+      "module": "人文社会科学类通识教育课程 / 创新创业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": "原表列作必修模块；四门课程中修读至少2学分"
+    },
+    {
+      "id": "EIS-2024-OT006A2022",
+      "planId": "EIS-2024",
+      "code": "OT006A2022",
+      "name": "创新、发明与知识产权实务",
+      "credits": 1.0,
+      "semester": "2-5",
+      "period": "UNKNOWN",
+      "selectionGroup": "ELECTIVE_INNOVATION",
+      "module": "人文社会科学类通识教育课程 / 创新创业类",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": "原表列作必修模块；四门课程中修读至少2学分"
+    },
+    {
+      "id": "EIS-2024-CS001A2022",
+      "planId": "EIS-2024",
+      "code": "CS001A2022",
+      "name": "大学计算机基础",
+      "credits": 2.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-OT011A",
+      "planId": "EIS-2024",
+      "code": "OT011A",
+      "name": "劳动教育理论",
+      "credits": 0.5,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-OT012A",
+      "planId": "EIS-2024",
+      "code": "OT012A",
+      "name": "劳动教育实践",
+      "credits": 0.5,
+      "semester": "6",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-OT146A",
+      "planId": "EIS-2024",
+      "code": "OT146A",
+      "name": "大学生心理健康",
+      "credits": 2.0,
+      "semester": "2",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    },
+    {
+      "id": "EIS-2024-OT013A",
+      "planId": "EIS-2024",
+      "code": "OT013A",
+      "name": "国家安全教育",
+      "credits": 1.0,
+      "semester": "1",
+      "period": "UNKNOWN",
+      "selectionGroup": "REQUIRED",
+      "module": "人文社会科学类通识教育课程",
+      "included": true,
+      "creditSemester": null,
+      "source": "电子信息科学与技术专业2024版培养方案·附表3",
+      "sourcePage": 13,
+      "note": ""
+    }
+  ],
+  "prerequisites": [
+    {
+      "id": "EIS-2022-P001",
+      "planId": "EIS-2022",
+      "fromId": null,
+      "toId": "EIS-2022-EI121A",
+      "fromName": "高等数学",
+      "toName": "微波技术与天线",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "原文使用课程系列名称，教学进程表分列多门。具体先修课程待复核。",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P002",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-MS022A",
+      "toId": "EIS-2022-EI121A",
+      "fromName": "工程数学",
+      "toName": "微波技术与天线",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P003",
+      "planId": "EIS-2022",
+      "fromId": null,
+      "toId": "EIS-2022-EI121A",
+      "fromName": "大学物理",
+      "toName": "微波技术与天线",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "原文使用课程系列名称，教学进程表分列多门。具体先修课程待复核。",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P004",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI008A",
+      "toId": "EIS-2022-EI121A",
+      "fromName": "电磁场与电磁波",
+      "toName": "微波技术与天线",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P005",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI010B",
+      "toId": "EIS-2022-EI121A",
+      "fromName": "通信电子线路",
+      "toName": "微波技术与天线",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P006",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI007A",
+      "toId": "EIS-2022-EI122A",
+      "fromName": "信号与系统",
+      "toName": "射频电路（双语）",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P007",
+      "planId": "EIS-2022",
+      "fromId": null,
+      "toId": "EIS-2022-EI122A",
+      "fromName": "高频电子线路",
+      "toName": "射频电路（双语）",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "本版教学进程表无该名称的独立课程。对应关系待复核。",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P008",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI121A",
+      "toId": "EIS-2022-EI122A",
+      "fromName": "微波技术与天线",
+      "toName": "射频电路（双语）",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P009",
+      "planId": "EIS-2022",
+      "fromId": null,
+      "toId": "EIS-2022-EI123A",
+      "fromName": "高频电子线路",
+      "toName": "微波电路EDA",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "本版教学进程表无该名称的独立课程。对应关系待复核。",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P010",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI008A",
+      "toId": "EIS-2022-EI123A",
+      "fromName": "电磁场与电磁波",
+      "toName": "微波电路EDA",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P011",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI121A",
+      "toId": "EIS-2022-EI123A",
+      "fromName": "微波技术与天线",
+      "toName": "微波电路EDA",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P012",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI122A",
+      "toId": "EIS-2022-EI123A",
+      "fromName": "射频电路",
+      "toName": "微波电路EDA",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P013",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI121A",
+      "toId": "EIS-2022-EI124A",
+      "fromName": "微波技术与天线",
+      "toName": "微波测量技术",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P014",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI122A",
+      "toId": "EIS-2022-EI124A",
+      "fromName": "射频电路",
+      "toName": "微波测量技术",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P015",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI009A",
+      "toId": "EIS-2022-EI204",
+      "fromName": "电路分析基础",
+      "toName": "科创工程实践",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P016",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI007A",
+      "toId": "EIS-2022-EI204",
+      "fromName": "信号与系统",
+      "toName": "科创工程实践",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P017",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI004A",
+      "toId": "EIS-2022-EI204",
+      "fromName": "数字电路与逻辑设计",
+      "toName": "科创工程实践",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P018",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI122A",
+      "toId": "EIS-2022-EI204",
+      "fromName": "射频电路",
+      "toName": "科创工程实践",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P019",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI009A",
+      "toId": "EIS-2022-EI205A",
+      "fromName": "电路分析基础",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P020",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI007A",
+      "toId": "EIS-2022-EI205A",
+      "fromName": "信号与系统",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P021",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI004A",
+      "toId": "EIS-2022-EI205A",
+      "fromName": "数字电路与逻辑设计",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P022",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI122A",
+      "toId": "EIS-2022-EI205A",
+      "fromName": "射频电路",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P023",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI121A",
+      "toId": "EIS-2022-EI205A",
+      "fromName": "微波技术与天线",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P024",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI124A",
+      "toId": "EIS-2022-EI205A",
+      "fromName": "微波测量技术",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P025",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI009A",
+      "toId": "EIS-2022-EI206A",
+      "fromName": "电路分析基础",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P026",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI007A",
+      "toId": "EIS-2022-EI206A",
+      "fromName": "信号与系统",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P027",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI004A",
+      "toId": "EIS-2022-EI206A",
+      "fromName": "数字电路与逻辑设计",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P028",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI122A",
+      "toId": "EIS-2022-EI206A",
+      "fromName": "射频电路",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P029",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI121A",
+      "toId": "EIS-2022-EI206A",
+      "fromName": "微波技术与天线",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P030",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI124A",
+      "toId": "EIS-2022-EI206A",
+      "fromName": "微波测量技术",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 16,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P031",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI007A",
+      "toId": "EIS-2022-EI108B",
+      "fromName": "信号与系统",
+      "toName": "气象雷达原理与系统B",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P032",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI006A",
+      "toId": "EIS-2022-EI108B",
+      "fromName": "数字信号处理",
+      "toName": "气象雷达原理与系统B",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P033",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI008A",
+      "toId": "EIS-2022-EI108B",
+      "fromName": "电磁场与电磁波",
+      "toName": "气象雷达原理与系统B",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P034",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI008A",
+      "toId": "EIS-2022-EI125A",
+      "fromName": "电磁场与电磁波",
+      "toName": "天线与电波传播",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P035",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI007A",
+      "toId": "EIS-2022-EI125A",
+      "fromName": "信号与系统",
+      "toName": "天线与电波传播",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P036",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI121A",
+      "toId": "EIS-2022-EI207A",
+      "fromName": "微波技术与天线",
+      "toName": "电磁仿真设计",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P037",
+      "planId": "EIS-2022",
+      "fromId": null,
+      "toId": "EIS-2022-EI207A",
+      "fromName": "天线理论与设计",
+      "toName": "电磁仿真设计",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "本版教学进程表无该名称的独立课程。对应关系待复核。",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P038",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI009A",
+      "toId": "EIS-2022-EI126A",
+      "fromName": "电路分析基础",
+      "toName": "频率合成技术",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P039",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI007A",
+      "toId": "EIS-2022-EI126A",
+      "fromName": "信号与系统",
+      "toName": "频率合成技术",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P040",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI004A",
+      "toId": "EIS-2022-EI126A",
+      "fromName": "数字电路与逻辑设计",
+      "toName": "频率合成技术",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P041",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI122A",
+      "toId": "EIS-2022-EI126A",
+      "fromName": "射频电路",
+      "toName": "频率合成技术",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P042",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI008A",
+      "toId": "EIS-2022-EI127A",
+      "fromName": "电磁场与电磁波",
+      "toName": "微波电路与器件",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P043",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI121A",
+      "toId": "EIS-2022-EI127A",
+      "fromName": "微波技术与天线",
+      "toName": "微波电路与器件",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P044",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI008A",
+      "toId": "EIS-2022-EI208A",
+      "fromName": "电磁场与电磁波",
+      "toName": "微波集成电路设计",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2022-P045",
+      "planId": "EIS-2022",
+      "fromId": "EIS-2022-EI121A",
+      "toId": "EIS-2022-EI208A",
+      "fromName": "微波技术与天线",
+      "toName": "微波集成电路设计",
+      "source": "电子信息科学与技术专业2022版培养方案·附表4",
+      "sourcePage": 17,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P001",
+      "planId": "EIS-2024",
+      "fromId": null,
+      "toId": "EIS-2024-EI121A",
+      "fromName": "高等数学",
+      "toName": "微波技术与天线",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "原文使用课程系列名称，教学进程表分列多门。具体先修课程待复核。",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P002",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-MS022A",
+      "toId": "EIS-2024-EI121A",
+      "fromName": "工程数学",
+      "toName": "微波技术与天线",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P003",
+      "planId": "EIS-2024",
+      "fromId": null,
+      "toId": "EIS-2024-EI121A",
+      "fromName": "大学物理",
+      "toName": "微波技术与天线",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "原文使用课程系列名称，教学进程表分列多门。具体先修课程待复核。",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P004",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI008A",
+      "toId": "EIS-2024-EI121A",
+      "fromName": "电磁场与电磁波",
+      "toName": "微波技术与天线",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P005",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI010B",
+      "toId": "EIS-2024-EI121A",
+      "fromName": "通信电子线路",
+      "toName": "微波技术与天线",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P006",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI007A",
+      "toId": "EIS-2024-EI122A",
+      "fromName": "信号与系统",
+      "toName": "射频电路（双语）",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P007",
+      "planId": "EIS-2024",
+      "fromId": null,
+      "toId": "EIS-2024-EI122A",
+      "fromName": "高频电子线路",
+      "toName": "射频电路（双语）",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "本版教学进程表无该名称的独立课程。对应关系待复核。",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P008",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI121A",
+      "toId": "EIS-2024-EI122A",
+      "fromName": "微波技术与天线",
+      "toName": "射频电路（双语）",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P009",
+      "planId": "EIS-2024",
+      "fromId": null,
+      "toId": "EIS-2024-EI123A",
+      "fromName": "高频电子线路",
+      "toName": "微波电路EDA",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "本版教学进程表无该名称的独立课程。对应关系待复核。",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P010",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI008A",
+      "toId": "EIS-2024-EI123A",
+      "fromName": "电磁场与电磁波",
+      "toName": "微波电路EDA",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P011",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI121A",
+      "toId": "EIS-2024-EI123A",
+      "fromName": "微波技术与天线",
+      "toName": "微波电路EDA",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P012",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI122A",
+      "toId": "EIS-2024-EI123A",
+      "fromName": "射频电路",
+      "toName": "微波电路EDA",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P013",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI121A",
+      "toId": "EIS-2024-EI124A",
+      "fromName": "微波技术与天线",
+      "toName": "微波测量技术",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P014",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI122A",
+      "toId": "EIS-2024-EI124A",
+      "fromName": "射频电路",
+      "toName": "微波测量技术",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P015",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI009A",
+      "toId": "EIS-2024-EI204",
+      "fromName": "电路分析基础",
+      "toName": "科创工程实践",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P016",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI007A",
+      "toId": "EIS-2024-EI204",
+      "fromName": "信号与系统",
+      "toName": "科创工程实践",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P017",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI004A",
+      "toId": "EIS-2024-EI204",
+      "fromName": "数字电路与逻辑设计",
+      "toName": "科创工程实践",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P018",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI122A",
+      "toId": "EIS-2024-EI204",
+      "fromName": "射频电路",
+      "toName": "科创工程实践",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P019",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI009A",
+      "toId": "EIS-2024-EI205A",
+      "fromName": "电路分析基础",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P020",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI007A",
+      "toId": "EIS-2024-EI205A",
+      "fromName": "信号与系统",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P021",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI004A",
+      "toId": "EIS-2024-EI205A",
+      "fromName": "数字电路与逻辑设计",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P022",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI122A",
+      "toId": "EIS-2024-EI205A",
+      "fromName": "射频电路",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P023",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI121A",
+      "toId": "EIS-2024-EI205A",
+      "fromName": "微波技术与天线",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P024",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI124A",
+      "toId": "EIS-2024-EI205A",
+      "fromName": "微波测量技术",
+      "toName": "毕业实习",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P025",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI009A",
+      "toId": "EIS-2024-EI206A",
+      "fromName": "电路分析基础",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P026",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI007A",
+      "toId": "EIS-2024-EI206A",
+      "fromName": "信号与系统",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P027",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI004A",
+      "toId": "EIS-2024-EI206A",
+      "fromName": "数字电路与逻辑设计",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P028",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI122A",
+      "toId": "EIS-2024-EI206A",
+      "fromName": "射频电路",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P029",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI121A",
+      "toId": "EIS-2024-EI206A",
+      "fromName": "微波技术与天线",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P030",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI124A",
+      "toId": "EIS-2024-EI206A",
+      "fromName": "微波测量技术",
+      "toName": "毕业论文",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 14,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P031",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI007A",
+      "toId": "EIS-2024-EI108B",
+      "fromName": "信号与系统",
+      "toName": "气象雷达原理与系统B",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P032",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI006A",
+      "toId": "EIS-2024-EI108B",
+      "fromName": "数字信号处理",
+      "toName": "气象雷达原理与系统B",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P033",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI008A",
+      "toId": "EIS-2024-EI108B",
+      "fromName": "电磁场与电磁波",
+      "toName": "气象雷达原理与系统B",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P034",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI008A",
+      "toId": "EIS-2024-EI125A",
+      "fromName": "电磁场与电磁波",
+      "toName": "天线与电波传播",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P035",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI007A",
+      "toId": "EIS-2024-EI125A",
+      "fromName": "信号与系统",
+      "toName": "天线与电波传播",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P036",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI121A",
+      "toId": "EIS-2024-EI207A",
+      "fromName": "微波技术与天线",
+      "toName": "电磁仿真设计",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P037",
+      "planId": "EIS-2024",
+      "fromId": null,
+      "toId": "EIS-2024-EI207A",
+      "fromName": "天线理论与设计",
+      "toName": "电磁仿真设计",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "本版教学进程表无该名称的独立课程。对应关系待复核。",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P038",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI009A",
+      "toId": "EIS-2024-EI126A",
+      "fromName": "电路分析基础",
+      "toName": "频率合成技术",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P039",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI007A",
+      "toId": "EIS-2024-EI126A",
+      "fromName": "信号与系统",
+      "toName": "频率合成技术",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P040",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI004A",
+      "toId": "EIS-2024-EI126A",
+      "fromName": "数字电路与逻辑设计",
+      "toName": "频率合成技术",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P041",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI122A",
+      "toId": "EIS-2024-EI126A",
+      "fromName": "射频电路",
+      "toName": "频率合成技术",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P042",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI008A",
+      "toId": "EIS-2024-EI127A",
+      "fromName": "电磁场与电磁波",
+      "toName": "微波电路与器件",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P043",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI121A",
+      "toId": "EIS-2024-EI127A",
+      "fromName": "微波技术与天线",
+      "toName": "微波电路与器件",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P044",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI008A",
+      "toId": "EIS-2024-EI208A",
+      "fromName": "电磁场与电磁波",
+      "toName": "微波集成电路设计",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "按同版附表3唯一对应课程绑定，保留附表4原称",
+      "enabled": true
+    },
+    {
+      "id": "EIS-2024-P045",
+      "planId": "EIS-2024",
+      "fromId": "EIS-2024-EI121A",
+      "toId": "EIS-2024-EI208A",
+      "fromName": "微波技术与天线",
+      "toName": "微波集成电路设计",
+      "source": "电子信息科学与技术专业2024版培养方案·附表4",
+      "sourcePage": 15,
+      "note": "",
+      "enabled": true
+    }
+  ],
+  "mappings": [],
+  "correspondences": [
+    {
+      "id": "EIS-G001",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MA010A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MA010A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G002",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MA002A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MA002A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G003",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MA003A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MA003A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G004",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MA004A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MA004A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G005",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MA005A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MA005A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G006",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MA006A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MA006A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G007",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MA007A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MA007A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G008",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MA008A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MA008A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G009",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MA009A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MA009A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G010",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-FL001A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-FL001A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G011",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-FL002A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-FL002A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G012",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-FL005A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-FL005A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G013",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-FL006A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-FL006A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G014",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-OT009A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-OT009A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G015",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-OT010A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-OT010A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G016",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-SP001A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-SP001A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G017",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-SP002A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-SP002A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G018",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-SP003A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-SP003A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G019",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-SP004A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-SP004A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G020",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-SP005A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-SP005A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G021",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-SP006A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-SP006A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G022",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "EIS-2022-MS001B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MS001A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3分别列为同一序列中的高等数学1或2，2024版由B改为A；课名、编号和学分以原表为准。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G023",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "RENAME",
+      "oldCourseIds": [
+        "EIS-2022-MS002B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MS002A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3分别列为同一序列中的高等数学1或2，2024版由B改为A；课名、编号和学分以原表为准。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G024",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MS003B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MS003B"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G025",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MS004B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MS004B"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G026",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-MS022A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-MS022A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G027",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-PS002A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-PS002A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G028",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-PS004A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-PS004A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G029",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-PS005A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-PS005A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G030",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-PS006A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-PS006A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G031",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-CS001A2022"
+      ],
+      "newCourseIds": [
+        "EIS-2024-CS001A2022"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G032",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-OT003A2022"
+      ],
+      "newCourseIds": [
+        "EIS-2024-OT003A2022"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G033",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-OT004A2022"
+      ],
+      "newCourseIds": [
+        "EIS-2024-OT004A2022"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G034",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-OT005A2022"
+      ],
+      "newCourseIds": [
+        "EIS-2024-OT005A2022"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G035",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-OT006A2022"
+      ],
+      "newCourseIds": [
+        "EIS-2024-OT006A2022"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G036",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "SPLIT",
+      "oldCourseIds": [
+        "EIS-2022-OT011A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-OT011A",
+        "EIS-2024-OT012A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "旧版劳动教育课程为1学分；2024版分别列劳动教育理论和劳动教育实践，各0.5学分。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G037",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-CS002B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-CS002B"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G038",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI013C"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI013C"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G039",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI101A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI101A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G040",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI009A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI009A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G041",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI002A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI002A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G042",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI004A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI004A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G043",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI001A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI001A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G044",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI007A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI007A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G045",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI008A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI008A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G046",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI010B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI010B"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G047",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI006A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI006A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G048",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI011B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI011B"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G049",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EE002B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EE002B"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G050",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EE001B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EE001B"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G051",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-CS357A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-CS357A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G052",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI202A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI202A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G053",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI121A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI121A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G054",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI122A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI122A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G055",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI123A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI123A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G056",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI124A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI124A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G057",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI204"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI204"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G058",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI205A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI205A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G059",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI206A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI206A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G060",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI108B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI108B"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G061",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI125A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI125A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G062",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI207A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI207A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G063",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI126A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI126A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G064",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI127A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI127A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G065",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI208A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI208A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G066",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI213"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI213"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G067",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-CS013A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-CS013A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G068",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-CS355A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-CS355A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G069",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI104B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI104B"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G070",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI110B"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI110B"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G071",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI217"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI217"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G072",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI128A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI128A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G073",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-CS356A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-CS356A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G074",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "EQUIVALENT",
+      "oldCourseIds": [
+        "EIS-2022-EI120A"
+      ],
+      "newCourseIds": [
+        "EIS-2024-EI120A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "两版附表3课程代码及中文名称一致。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G075",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "EIS-2024-OT146A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "2024版附表3单列该课程，2022版附表3未单列。",
+      "note": ""
+    },
+    {
+      "id": "EIS-G076",
+      "oldPlanId": "EIS-2022",
+      "newPlanId": "EIS-2024",
+      "type": "ADDED",
+      "oldCourseIds": [],
+      "newCourseIds": [
+        "EIS-2024-OT013A"
+      ],
+      "status": "REVIEWED",
+      "confidence": "HIGH",
+      "evidence": "2024版附表3单列该课程，2022版附表3未单列。",
+      "note": ""
+    }
+  ]
+}
