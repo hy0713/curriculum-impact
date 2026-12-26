@@ -3,6 +3,7 @@ package cn.edu.curriculum;
 import static cn.edu.curriculum.Model.*;
 
 import java.util.List;
+import java.util.Map;
 
 public final class Revision {
 
@@ -10,13 +11,17 @@ public final class Revision {
 
   public record Create(String name, String planId, String parentId) {}
 
+  public record FromTrial(String name, String planVersion, ScheduleRequest request) {}
+
+  public record TrialSource(String planVersion, Map<String, Integer> semesterOverrides) {}
+
   public record Save(int editVersion, Draft draft) {}
 
   public record Finalize(int editVersion, boolean acknowledged) {}
 
   public record Draft(List<Course> courses, List<Prerequisite> prerequisites, List<String> selectedIds, boolean allowSameSemesterHalves) {}
 
-  public record Baseline(String label, String parentId, Plan plan, Draft data) {}
+  public record Baseline(String label, String parentId, Plan plan, Draft data, CreditSummary parentCredits, TrialSource trial) {}
 
   public record Entry(String id, String name, String createdAt, String finalizedAt, int editVersion) {}
 
@@ -37,6 +42,7 @@ public final class Revision {
     List<Conflict> introduced,
     List<Conflict> resolved,
     List<String> warnings,
-    List<CourseImpact> impacts
+    List<CourseImpact> impacts,
+    Coverage coverage
   ) {}
 }

@@ -78,15 +78,17 @@ public class TimetableService {
         String id = a.key() + ":" + b.key();
         String who = a.retake() ? "重修课" : "选修课";
         if (overlap != null) {
+          boolean conditional = a.uncertain() || b.uncertain();
           out.add(
             new TimeWarning(
               id,
-              "EXACT_OVERLAP",
+              conditional ? "POSSIBLE_OVERLAP" : "EXACT_OVERLAP",
               a.course().id(),
               b.course().id(),
               a.semester(),
-              who + "“" + a.course().name() + "”与必修“" + b.course().name() + "”的已录入周次、星期和节次重叠，仅提醒，不强制修改。",
-              describe(overlap[0]) + "；" + describe(overlap[1]),
+              (conditional ? "若均安排在第" + a.semester() + "学期，" : "第" + a.semester() + "学期，") +
+                who + "“" + a.course().name() + "”与必修“" + b.course().name() + "”的已录入周次、星期和节次重叠，仅提醒，不强制修改。",
+              (conditional ? "实际开课学期未确定，按区间提示可能重叠。" : "") + describe(overlap[0]) + "；" + describe(overlap[1]),
               false
             )
           );
@@ -111,7 +113,7 @@ public class TimetableService {
                 "”与必修“" +
                 b.course().name() +
                 "”处于相同或未明确区分的学期时间段，可能重叠；缺少完整周次/星期/节次，不能认定精确撞课。",
-              "仅依据开课学期与上下半学期" + (a.uncertain() || b.uncertain() ? "；其中有课程仅给出学期区间" : "") + "；提示可保留，不影响保存。",
+              "第" + a.semester() + "学期，仅依据开课学期与上下半学期" + (a.uncertain() || b.uncertain() ? "；其中有课程仅给出学期区间" : "") + "。提示可保留，不影响保存。",
               false
             )
           );

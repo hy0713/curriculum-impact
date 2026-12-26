@@ -1,6 +1,8 @@
 """Run a reproducible loopback benchmark against a packaged jar on an isolated H2 database."""
 import os, http.client, json, statistics, subprocess, time, hashlib, pathlib, sys
-jar = next(pathlib.Path('backend/target').glob('*.jar'))
+import xml.etree.ElementTree as ET
+version = ET.parse('backend/pom.xml').getroot().findtext('{*}version')
+jar = pathlib.Path('backend/target') / f'curriculum-impact-{version}.jar'
 port = 19672
 pathlib.Path('.runtime').mkdir(exist_ok=True)
 log = open('.runtime/bench.log', 'w')

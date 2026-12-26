@@ -55,6 +55,8 @@ const conflicts = computed(
         <span>上半学期</span>
         <span class="legend-dot violet"></span>
         <span>下半学期</span>
+        <span class="legend-dot full"></span>
+        <span>全学期</span>
         <span class="legend-dot gray"></span>
         <span>时间段未注明</span>
         <label class="inline push">
@@ -66,7 +68,11 @@ const conflicts = computed(
           仅看所选课程关联范围
         </label>
       </div>
-      <Chart class="graph-chart" :option="option" label="课程先修关系有向图" @course="chooseCourse" />
+      <Chart v-if="shown.length" class="graph-chart" :option="option" label="课程先修关系有向图" @course="chooseCourse" />
+      <p v-else class="empty">
+        {{ s.impact && onlyRelated ? '本版没有所选课程的已绑定路径，可取消范围筛选。'
+          : '没有可绘制的已绑定关系。勾选“显示无先修关系的课程”可查看全部课程。' }}
+      </p>
       <p class="small muted">
         {{ edges.filter((e) => e.enabled && e.fromId && e.toId).length }} 条已绑定关系；{{
           edges.filter((e) => e.enabled && (!e.fromId || !e.toId)).length
@@ -115,7 +121,8 @@ const conflicts = computed(
         </tbody>
       </table>
       <p v-if="!conflicts.length" class="empty">
-        {{ edges.length ? '已绑定关系中未发现当前规则下的问题。' : '此版本暂无可供检查的先修关系。' }}
+        {{ edges.some((e) => e.enabled && e.fromId && e.toId)
+          ? '已绑定关系中未发现当前规则下的问题。' : '此版本暂无可供检查的先修关系。' }}
       </p>
     </div>
   </section>

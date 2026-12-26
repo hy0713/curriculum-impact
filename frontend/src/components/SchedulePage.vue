@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { api } from '../api'
 import { s, courses, course, selected, move, action, scheduleRequest, notify, coursePlans } from '../store'
 import { periods } from '../domain'
@@ -8,14 +8,27 @@ import ScheduleBoard from './ScheduleBoard.vue'
 import TimetablePanel from './TimetablePanel.vue'
 import RepairPanel from './RepairPanel.vue'
 import ComparisonPanel from './ComparisonPanel.vue'
-const moveId = ref(s.preflightId),
-  targetSemester = ref('4'),
+import TrialDraftDialog from './TrialDraftDialog.vue'
+const transfer = ref(null)
+const targetSemester = ref('4'),
   targetPeriod = ref('SECOND'),
-  name = ref(''),
+  name = computed({
+    get: () => s.trialNames[s.boardPlanId] || '',
+    set: (value) => (s.trialNames[s.boardPlanId] = value),
+  }),
   view = ref('introduced')
 const shownCourses = computed(() => s.preview?.courses || courses(s.boardPlanId))
 const findings = computed(() => s.preview?.[view.value] || [])
 const availableScenarios = computed(() => s.scenarios.filter((x) => x.planId === s.boardPlanId))
+function prepareDraft(column) {
+  const request = scheduleRequest()
+  if (column) request.moves = column.moves
+  transfer.value = {
+    label: column?.name || name.value.trim() || coursePlans.value.find((p) => p.id === request.planId)?.name || '当前试调',
+    request,
+    planVersion: column ? s.comparison.dataFingerprint : s.preview.planVersion,
+  }
+}
 async function save() {
   await action(async () => {
     await api('/scenarios', { name: name.value, request: scheduleRequest() })
@@ -25,6 +38,8 @@ async function save() {
 }
 function loadScenario(scenario) {
   const r = JSON.parse(scenario.payload)
+  if (s.moves.length && JSON.stringify(s.moves) !== JSON.stringify(r.moves) &&
+      !window.confirm('载入将替换本版当前的试调、选课和时间设置。确认继续？')) return
   const planCourses = courses(r.planId)
   const hasCourse = (id) => course(id)?.planId === r.planId
   const selectedIds = (r.selectedIds || []).filter(hasCourse)
@@ -47,33 +62,29 @@ function loadScenario(scenario) {
   }
   s.request.allowSameSemesterHalves = r.allowSameSemesterHalves
   s.preflightId = ''
-  moveId.value = ''
   const staleAllocations = Object.keys(savedOverrides).length !== Object.keys(validOverrides).length
   notify(
     staleAllocations ? '已载入试调；已跳过与当前开课学期不一致的学分归属' : '已载入试调设置，依据当前原始数据重新计算',
   )
 }
 function switchPlan() {
-  s.moves = []
   s.preview = null
   s.preflightId = ''
   s.preflight = null
-  moveId.value = ''
 }
 function selectCard(id) {
-  moveId.value = id
+  s.preflightId = id
   const c = shownCourses.value.find((x) => x.id === id)
   if (c && /^[1-8]$/.test(c.semester)) targetSemester.value = c.semester
   targetPeriod.value = c?.period || 'UNKNOWN'
 }
+function place(id, semester, period) {
+  targetSemester.value = String(semester)
+  targetPeriod.value = period
+  move(id, semester, period)
+}
+const noEdges = computed(() => s.preview?.coverage.boundEdges === 0)
 const errorCount = computed(() => s.preview?.afterConflicts.filter((c) => c.severity === 'ERROR').length || 0)
-watch(moveId, (id) => (s.preflightId = id))
-watch(
-  () => s.preflightId,
-  (id) => {
-    if (id && id !== moveId.value) moveId.value = id
-  },
-)
 const destination = computed(() =>
   s.preflight?.placements.find((x) => x.semester === targetSemester.value && x.period === targetPeriod.value),
 )
@@ -88,9 +99,14 @@ const destination = computed(() =>
       </h1>
       <p>拖动课程到目标学期与时间段，立即比较先修安排和学期负担。</p>
     </div>
-    <select v-model="s.boardPlanId" aria-label="试调版本" @change="switchPlan">
-      <option v-for="p in coursePlans" :key="p.id" :value="p.id">{{ p.name }}</option>
-    </select>
+    <div class="toolbar">
+      <select v-model="s.boardPlanId" aria-label="试调版本" @change="switchPlan" :disabled="s.busy">
+        <option v-for="p in coursePlans" :key="p.id" :value="p.id">{{ p.name }}</option>
+      </select>
+      <button class="primary" :disabled="!s.preview?.planVersion || s.previewBusy || s.busy" @click="prepareDraft()">
+        将当前试调转为修订草稿
+      </button>
+    </div>
   </div>
   <p v-if="s.previewError && !s.error" role="alert" class="notice error">
     {{ s.previewError }} 当前试调结果不可用，修正后会重新计算。
@@ -98,15 +114,17 @@ const destination = computed(() =>
   <p v-if="s.preflightError && !s.error" role="alert" class="notice error">
     {{ s.preflightError }} 位置预检结果不可用。
   </p>
-  <div class="notice info">
-    先修关系依据方案附表，导师已同意直接采用。当前为试调状态，保留原始方案；未绑定先修项
-    {{ s.preview?.unresolved || 0 }} 条，不参与当前校验。
+  <div v-if="s.preview?.coverage" class="notice" :class="{ info: s.preview.coverage.boundEdges }">
+    先修关系覆盖 {{ s.preview.coverage.linkedCourses }} / {{ s.preview.coverage.courses }} 门课程，
+    {{ s.preview.coverage.boundEdges }} 条已绑定，{{ s.preview.coverage.unresolved }} 条待绑定。
+    <strong v-if="!s.preview.coverage.boundEdges">当前版本缺少可检查关系，无法判断先修顺序。</strong>
+    <span v-else>检查范围为全部已绑定课程，选课只影响学分和时间提醒。</span>
   </div>
   <section class="panel planner-controls">
     <div class="form-grid">
       <label class="grow">
         调整课程
-        <select v-model="moveId" aria-label="调整课程">
+        <select v-model="s.preflightId" aria-label="调整课程">
           <option value="">选择一门课程，也可直接拖动卡片</option>
           <option v-for="c in courses(s.boardPlanId)" :key="c.id" :value="c.id">{{ c.name }}</option>
         </select>
@@ -125,8 +143,8 @@ const destination = computed(() =>
       </label>
       <button
         class="primary align-end"
-        :disabled="!moveId || s.previewBusy"
-        @click="move(moveId, targetSemester, targetPeriod)"
+        :disabled="!s.preflightId || s.previewBusy"
+        @click="place(s.preflightId, targetSemester, targetPeriod)"
       >
         应用试调
       </button>
@@ -148,15 +166,15 @@ const destination = computed(() =>
     </article>
     <article>
       <span>新增问题</span>
-      <strong :class="{ 'text-danger': s.preview?.introduced.length }">{{ s.preview?.introduced.length || 0 }}</strong>
+      <strong :class="{ 'text-danger': s.preview?.introduced.length }">{{ noEdges ? '—' : s.preview?.introduced.length || 0 }}</strong>
     </article>
     <article>
       <span>已消除问题</span>
-      <strong class="text-success">{{ s.preview?.resolved.length || 0 }}</strong>
+      <strong class="text-success">{{ noEdges ? '—' : s.preview?.resolved.length || 0 }}</strong>
     </article>
     <article>
       <span>试调后规则冲突</span>
-      <strong>{{ errorCount }}</strong>
+      <strong>{{ noEdges ? '—' : errorCount }}</strong>
     </article>
     <article class="wide">
       <span>已分配学分</span>
@@ -176,11 +194,13 @@ const destination = computed(() =>
     </div>
     <div class="preflight-guide">
       <span class="legend-dot green"></span>
-      绿：已知先修可考虑
+      绿色 · 已检查无冲突
       <span class="legend-dot amber"></span>
-      黄：需核实
+      黄色 · 需核实
       <span class="legend-dot red"></span>
-      红：存在先修冲突
+      红色 · 存在先修冲突
+      <span class="legend-dot gray"></span>
+      灰色 · 缺少可检查关系
       <span class="push">
         {{
           s.preflightBusy
@@ -191,10 +211,18 @@ const destination = computed(() =>
         }}
       </span>
     </div>
-    <p v-if="s.preflight" class="small muted preflight-scope">{{ s.preflight.scope }}</p>
-    <p v-if="destination && !s.preflightBusy" class="placement-result" :class="destination.state">
-      当前表单目标：{{ destination.reasons.join(' ') }}
-    </p>
+    <div class="preflight-detail" aria-live="polite" :aria-busy="s.preflightBusy">
+      <template v-if="s.preflight && !s.preflightBusy">
+        <p class="small muted preflight-scope">{{ s.preflight.scope }}</p>
+        <p v-if="destination" class="placement-result" :class="destination.state">
+          当前表单目标：{{ destination.reasons.join(' ') }}
+        </p>
+      </template>
+      <p v-else class="muted">
+        {{ s.preflightBusy ? '正在核对所选课程的先修与后续课程…' :
+          '全学期表示整学期上课。原文没有注明时间段时，请放在「未注明时间段」栏。' }}
+      </p>
+    </div>
     <ScheduleBoard
       :courses="shownCourses"
       :moves="s.moves"
@@ -202,7 +230,7 @@ const destination = computed(() =>
       :busy="s.previewBusy"
       :preflight="s.preflight"
       :preflight-busy="s.preflightBusy"
-      @move="move"
+      @move="place"
       @select="selectCard"
     />
   </section>
@@ -249,7 +277,8 @@ const destination = computed(() =>
           <option value="beforeConflicts">原方案全部（{{ s.preview?.beforeConflicts.length || 0 }}）</option>
         </select>
       </div>
-      <p v-if="!findings.length" class="empty">当前分类没有检查项。没有新增问题不代表整个安排已完成全面验证。</p>
+      <p v-if="s.preview?.coverage?.boundEdges === 0" class="empty">本版没有已绑定的先修关系，暂时无法检查顺序。</p>
+      <p v-else-if="!findings.length" class="empty">当前分类没有检查项。没有新增问题不代表整个安排已完成全面验证。</p>
       <article v-for="f in findings" :key="`${f.id}-${f.severity}`" class="finding">
         <span class="badge" :class="f.severity === 'ERROR' ? 'REMOVED' : 'PENDING'">
           {{ f.severity === 'ERROR' ? '规则冲突' : '时间待核实' }}
@@ -314,5 +343,6 @@ const destination = computed(() =>
       </article>
     </div>
   </section>
-  <ComparisonPanel />
+  <ComparisonPanel @draft="prepareDraft" />
+  <TrialDraftDialog v-if="transfer" :source="transfer" @close="transfer = null" />
 </template>

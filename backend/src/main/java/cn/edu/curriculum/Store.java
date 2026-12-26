@@ -4,8 +4,11 @@ import static cn.edu.curriculum.Model.*;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -33,7 +36,7 @@ public class Store {
   public Workspace slice(String plan, String other) {
     String where = " WHERE plan_id IN (?,?) ORDER BY plan_id,id";
     return new Workspace(
-      plans(),
+      other == null ? plans().stream().filter(p -> p.id().equals(plan)).toList() : plans(),
       jdbc.query("SELECT * FROM course" + where, this::course, plan, other),
       jdbc.query("SELECT * FROM prerequisite" + where, this::edge, plan, other),
       other == null
@@ -43,6 +46,16 @@ public class Store {
         ? List.of()
         : jdbc.query("SELECT payload FROM course_correspondence WHERE old_plan_id=? AND new_plan_id=? ORDER BY id", this::group, plan, other)
     );
+  }
+
+  // A single-plan slice has stable order and only the plan, courses and relationships used by the trial.
+  String planVersion(Workspace slice) {
+    try {
+      byte[] digest = MessageDigest.getInstance("SHA-256").digest(mapper.writeValueAsBytes(slice));
+      return HexFormat.of().formatHex(digest, 0, 8);
+    } catch (JsonProcessingException | NoSuchAlgorithmException e) {
+      throw new IllegalStateException("无法生成方案数据标记", e);
+    }
   }
 
   Course findCourse(String id) {
@@ -243,7 +256,18 @@ public class Store {
     jdbc.update("DELETE FROM prerequisite WHERE id=?", id);
   }
 
+  java.util.Set<String> initializedPlans() {
+    return new java.util.HashSet<>(jdbc.queryForList("SELECT plan_id FROM plan_seed_state", String.class));
+  }
+
+  void markInitialized(String id, String origin) {
+    jdbc.update("INSERT INTO plan_seed_state (plan_id, origin) VALUES (?,?)", id, origin);
+  }
+
   public void clearPlanCourses(String id) {
+    // The replacement flag commits or rolls back together with the imported rows.
+    jdbc.update("DELETE FROM plan_seed_state WHERE plan_id=?", id);
+    markInitialized(id, "REPLACED");
     jdbc.update("DELETE FROM course_correspondence WHERE old_plan_id=? OR new_plan_id=?", id, id);
     jdbc.update("DELETE FROM course_mapping WHERE old_plan_id=? OR new_plan_id=?", id, id);
     jdbc.update("DELETE FROM prerequisite WHERE plan_id=?", id);

@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { api, downloadReport } from '../api'
 import { s, action, compareRequest } from '../store'
 import Chart from './Chart.vue'
+const emit = defineEmits(['draft'])
 const chosen = ref([])
 const scenarios = computed(() => s.scenarios.filter((x) => x.planId === s.boardPlanId))
 watch(
@@ -96,6 +97,11 @@ const option = computed(() => ({
           导出方案比较报告
         </button>
       </div>
+      <p class="small muted">
+        {{ s.request.allowSameSemesterHalves ? '允许同学期上半 → 下半' : '先修必须安排在更早学期' }}
+        · 共检查 {{ s.comparison.coverage.boundEdges }} 条已绑定关系。创建草稿时使用本次比较的共同选课和归属。
+      </p>
+      <p v-if="!s.comparison.coverage.boundEdges" class="notice">缺少可检查关系，零项冲突无法说明顺序合理。</p>
       <div class="table-wrap">
         <table class="compact comparison-table">
           <thead>
@@ -107,9 +113,23 @@ const option = computed(() => ({
           <tbody>
             <tr v-for="[label, field] in rows" :key="field">
               <th>{{ label }}</th>
-              <td v-for="c in columns" :key="c.id">{{ c[field] }}</td>
+              <td v-for="c in columns" :key="c.id">
+                {{ !s.comparison.coverage.boundEdges && ['introducedErrors','resolvedErrors','reviewCount'].includes(field)
+                  ? '—' : c[field] }}
+              </td>
             </tr>
           </tbody>
+          <tfoot>
+            <tr>
+              <th>下一步</th>
+              <td>原方案</td>
+              <td v-for="c in columns.slice(1)" :key="c.id">
+                <button class="link" :aria-label="`将${c.name}转为修订草稿`" :disabled="s.busy" @click="emit('draft', c)">
+                  转为修订草稿
+                </button>
+              </td>
+            </tr>
+          </tfoot>
         </table>
       </div>
       <Chart :option="option" label="原方案与多套试调方案的学期学分对比" />

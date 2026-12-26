@@ -49,6 +49,19 @@ final class Dependencies {
     return out.getOrDefault(id, List.of());
   }
 
+  Coverage coverage() {
+    var linked = new HashSet<String>();
+    for (Prerequisite edge : edges) {
+      linked.add(edge.fromId());
+      linked.add(edge.toId());
+    }
+    return new Coverage(courses.size(), linked.size(), edges.size(), unresolved);
+  }
+
+  int incidentCount(String id) {
+    return (int) edges.stream().filter(e -> id.equals(e.fromId()) || id.equals(e.toId())).count();
+  }
+
   private List<String> names(List<String> path) {
     return path
       .stream()

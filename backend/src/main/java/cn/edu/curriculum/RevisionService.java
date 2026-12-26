@@ -24,12 +24,14 @@ public class RevisionService {
   private final RevisionAnalysis analysis;
   private final JdbcTemplate jdbc;
   private final ObjectMapper mapper;
+  private final TimetableService timetable;
 
-  public RevisionService(Store store, RevisionAnalysis analysis, JdbcTemplate jdbc, ObjectMapper mapper) {
+  public RevisionService(Store store, RevisionAnalysis analysis, JdbcTemplate jdbc, ObjectMapper mapper, TimetableService timetable) {
     this.store = store;
     this.analysis = analysis;
     this.jdbc = jdbc;
     this.mapper = mapper;
+    this.timetable = timetable;
   }
 
   public List<Entry> list() {
@@ -44,13 +46,13 @@ public class RevisionService {
 
   @Transactional(isolation = Isolation.REPEATABLE_READ)
   public Detail create(Create request) {
-    require(request.name() != null && !request.name().isBlank() && request.name().trim().length() <= 200, "请输入不超过200字的修订方案名称");
     require((request.planId() == null) != (request.parentId() == null), "请选择一个原版或已定版方案");
     Baseline baseline;
     if (request.parentId() != null) {
       Stored parent = load(request.parentId());
       require(parent.entry().finalizedAt() != null, "只能从已定版方案创建下一轮修订");
-      baseline = new Baseline(parent.entry().name(), parent.entry().id(), parent.baseline().plan(), parent.draft());
+      baseline = new Baseline(parent.entry().name(), parent.entry().id(), parent.baseline().plan(), parent.draft(),
+        parent.review().afterCredits(), null);
     } else {
       String planId = request.planId();
       var source = store.slice(planId, null);
@@ -60,11 +62,44 @@ public class RevisionService {
         .filter(p -> p.id().equals(planId))
         .findFirst()
         .orElseThrow(() -> new IllegalArgumentException("培养方案不存在"));
-      Draft data = new Draft(source.courses(), source.prerequisites(), List.of(), true);
-      baseline = new Baseline(plan.name(), null, plan, data);
+      baseline = original(plan, source, null);
     }
+    return insert(request.name(), baseline, baseline.data());
+  }
 
-    Entry entry = new Entry(Store.id("R"), request.name().trim(), Instant.now().toString(), null, 1);
+  @Transactional(isolation = Isolation.REPEATABLE_READ)
+  public Detail fromTrial(FromTrial input) {
+    var request = input.request();
+    require(request != null && request.planId() != null, "请提供试调设置");
+    require(input.planVersion() != null && !input.planVersion().isBlank(), "请先预览试调结果");
+    var source = store.slice(request.planId(), null);
+    require(!source.courses().isEmpty(), "原方案暂无课程，请先核对方案版本");
+    if (!store.planVersion(source).equals(input.planVersion())) {
+      throw new ResponseStatusException(HttpStatus.CONFLICT, "原方案已更新，请刷新数据并重新核对试调后再创建草稿");
+    }
+    var trial = new Trial(source, request, timetable);
+    var allocations = request.semesterOverrides();
+    require(trial.times.keySet().containsAll(allocations.keySet()) && allocations.values().stream().noneMatch(java.util.Objects::isNull),
+      "学分归属必须引用本版课程且指定学期");
+    var baseline = original(source.plans().get(0), source, new TrialSource(input.planVersion(), allocations));
+    var courses = trial.times.values().stream().map(c -> {
+      Integer term = allocations.get(c.id());
+      return term == null || trial.moves.containsKey(c.id()) ? c : c.withTiming(c.semester(), c.period(), term);
+    }).toList();
+    var draft = new Draft(courses, source.prerequisites(), request.selectedIds(), request.allowSameSemesterHalves());
+    validate(request.planId(), draft);
+    return insert(input.name(), baseline, draft);
+  }
+
+  private static Baseline original(Plan plan, Workspace source, TrialSource trial) {
+    var data = new Draft(source.courses(), source.prerequisites(), List.of(), true);
+    return new Baseline(plan.name(), null, plan, data, null, trial);
+  }
+
+  private Detail insert(String name, Baseline baseline, Draft draft) {
+    require(name != null && !name.isBlank() && name.trim().length() <= 200, "请输入不超过200字的修订方案名称");
+    Entry entry = new Entry(Store.id("R"), name.trim(), Instant.now().toString(), null, 1);
+    Review review = analysis.review(baseline, draft);
     jdbc.update(
       """
       INSERT INTO curriculum_revision (id,name,created_at,edit_version,base_payload,draft_payload)
@@ -75,9 +110,9 @@ public class RevisionService {
       entry.createdAt(),
       entry.editVersion(),
       encode(baseline),
-      encode(baseline.data())
+      encode(draft)
     );
-    return new Detail(entry, baseline, baseline.data(), analysis.review(baseline, baseline.data()));
+    return new Detail(entry, baseline, draft, review);
   }
 
   public Detail detail(String id) {
@@ -163,7 +198,7 @@ public class RevisionService {
   }
 
   private Stored load(String id) {
-    return jdbc
+    Stored saved = jdbc
       .query(
         """
         SELECT name,created_at,finalized_at,edit_version,base_payload,draft_payload,review_payload
@@ -181,6 +216,14 @@ public class RevisionService {
       .stream()
       .findFirst()
       .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "修订方案不存在"));
+    // Older child snapshots do not embed their parent's frozen credit summary.
+    var base = saved.baseline();
+    if (base.parentId() == null || base.parentCredits() != null) return saved;
+    var parent = jdbc.query("SELECT review_payload FROM curriculum_revision WHERE id=? AND finalized_at IS NOT NULL",
+      (row, index) -> decode(row.getString(1), Review.class), base.parentId());
+    if (parent.isEmpty()) return saved;
+    var enriched = new Baseline(base.label(), base.parentId(), base.plan(), base.data(), parent.get(0).afterCredits(), base.trial());
+    return new Stored(saved.entry(), enriched, saved.draft(), saved.review());
   }
 
   private String encode(Object value) {

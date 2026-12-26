@@ -1,5 +1,5 @@
 <script setup>
-defineProps({ review: { type: Object, required: true } })
+defineProps({ review: { type: Object, required: true }, parentCredits: Object })
 const statuses = { ADDED: '新增', REMOVED: '删除', CHANGED: '修改' }
 </script>
 
@@ -7,10 +7,15 @@ const statuses = { ADDED: '新增', REMOVED: '删除', CHANGED: '修改' }
   <section class="panel">
     <div class="section-heading">
       <h2>校验和变更对比</h2>
-      <span class="badge" :class="review.blockers.length ? 'REMOVED' : 'UNCHANGED'">
-        {{ review.blockers.length ? `${review.blockers.length} 项阻止定版` : '已通过明确规则检查' }}
+      <span class="badge" :class="review.blockers.length ? 'REMOVED' : review.coverage?.boundEdges === 0 ? 'PENDING' : 'UNCHANGED'">
+        {{ review.blockers.length ? `${review.blockers.length} 项阻止定版`
+          : review.coverage?.boundEdges === 0 ? '缺少可检查关系' : '已通过明确规则检查' }}
       </span>
     </div>
+    <p v-if="review.coverage" class="small muted">
+      先修关系覆盖 {{ review.coverage.linkedCourses }} / {{ review.coverage.courses }} 门课程，
+      {{ review.coverage.boundEdges }} 条已绑定，{{ review.coverage.unresolved }} 条待绑定。未覆盖课程需另行核实。
+    </p>
     <ul v-if="review.blockers.length" class="revision-findings">
       <li v-for="item in review.blockers" :key="`${item.id}-${item.kind}`">{{ item.message }}</li>
     </ul>
@@ -72,6 +77,7 @@ const statuses = { ADDED: '新增', REMOVED: '删除', CHANGED: '修改' }
     </details>
     <details>
       <summary>学期学分对比</summary>
+      <p v-if="parentCredits" class="small muted">父稿定版时保留当时的选课。基线重算与修订使用本次选课，删去选修课也会改变基线重算值。</p>
       <div class="table-wrap">
         <table class="compact">
           <thead>
@@ -85,7 +91,8 @@ const statuses = { ADDED: '新增', REMOVED: '删除', CHANGED: '修改' }
           <tbody>
             <tr
               v-for="[label, credits] in [
-                ['基线', review.beforeCredits],
+                ...(parentCredits ? [['父稿定版时', parentCredits]] : []),
+                ['基线重算', review.beforeCredits],
                 ['修订', review.afterCredits],
               ]"
               :key="label"

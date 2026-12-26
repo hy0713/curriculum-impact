@@ -6,7 +6,6 @@ import static cn.edu.curriculum.Model.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
-import java.security.MessageDigest;
 import java.util.*;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
@@ -18,6 +17,7 @@ public record ScheduleInsightsService(Store store, ScheduleService schedule, Obj
     var root = trial.graph.courses.get(input.courseId());
     require(root != null, "请选择当前版本课程");
     boolean unbound = trial.graph.unbound.contains(root.id());
+    int checked = trial.graph.incidentCount(root.id());
     List<Placement> placements = new ArrayList<>();
     for (int sem = 1; sem <= 8; sem++) for (String period : List.of("FIRST", "SECOND", "FULL", "UNKNOWN")) {
       trial.place(new ScheduleMove(root.id(), String.valueOf(sem), period));
@@ -27,9 +27,11 @@ public record ScheduleInsightsService(Store store, ScheduleService schedule, Obj
         .stream()
         .filter(t -> root.id().equals(t.courseId()) || root.id().equals(t.requiredCourseId()))
         .toList();
-      String state = problems.stream().anyMatch(c -> c.severity().equals("ERROR")) ? "RED" : unbound || !problems.isEmpty() ? "YELLOW" : "GREEN";
+      String state = problems.stream().anyMatch(c -> c.severity().equals("ERROR")) ? "RED"
+        : unbound || !problems.isEmpty() ? "YELLOW" : checked == 0 ? "GRAY" : "GREEN";
       List<String> reasons = new ArrayList<>();
-      if (problems.isEmpty()) reasons.add("当前已绑定先修规则未发现与本课程直接相关的顺序问题。");
+      if (checked == 0) reasons.add("缺少可检查关系，无法判断本位置的先修顺序。");
+      else if (problems.isEmpty()) reasons.add("当前已绑定先修规则未发现与本课程直接相关的顺序问题。");
       problems.forEach(c -> reasons.add(c.message()));
       if (unbound) reasons.add("该课程涉及未绑定的先修项，需人工核实。");
       if (!reminders.isEmpty()) reasons.add("另有" + reminders.size() + "条时间重叠提醒，仅提醒，不阻止放置或保存。");
@@ -38,7 +40,10 @@ public record ScheduleInsightsService(Store store, ScheduleService schedule, Obj
     return new Preflight(
       root.id(),
       placements,
-      "位置颜色仅针对所选课程的已绑定先修关系；绿色不是完整教学安排保证。时间重叠提醒独立显示，红色位置仍可试调观察。保留当前其他调整，不修改原方案。"
+      "「" + root.name() + "」有 " + checked + " 条可检查关系。" +
+      (checked == 0 ? "缺少可检查关系，请补充或绑定先修资料。" : "绿色仅表示已检查的关系没有发现顺序问题。") +
+      "时间提醒单列，所有位置均可试调。",
+      checked
     );
   }
 
@@ -141,7 +146,7 @@ public record ScheduleInsightsService(Store store, ScheduleService schedule, Obj
         new HashSet<>(input.scenarioIds()).size() == input.scenarioIds().size(),
       "请选择1—3套不同试调方案"
     );
-    Workspace base = store.workspace();
+    Workspace base = store.slice(input.planId(), null);
     List<ScenarioMetrics> columns = new ArrayList<>();
     ScheduleRequest common = new ScheduleRequest(
       input.planId(),
@@ -151,7 +156,8 @@ public record ScheduleInsightsService(Store store, ScheduleService schedule, Obj
       input.allowSameSemesterHalves(),
       input.timetable()
     );
-    columns.add(metrics("baseline", "原方案", new Trial(base, common, schedule.timetable())));
+    var baseline = new Trial(base, common, schedule.timetable());
+    columns.add(metrics("baseline", "原方案", baseline));
     List<Scenario> saved = schedule.scenarios();
     for (String id : input.scenarioIds()) {
       Scenario s = saved
@@ -168,13 +174,6 @@ public record ScheduleInsightsService(Store store, ScheduleService schedule, Obj
         throw new IllegalArgumentException("试调记录格式不正确", e);
       }
     }
-    String fingerprint;
-    try {
-      byte[] bytes = mapper.writeValueAsBytes(base);
-      fingerprint = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)).substring(0, 16);
-    } catch (Exception e) {
-      throw new IllegalStateException("无法生成数据版本标记", e);
-    }
     return new Comparison(
       columns,
       List.of(
@@ -184,9 +183,10 @@ public record ScheduleInsightsService(Store store, ScheduleService schedule, Obj
         "学分标准差只描述已分配学分的分布，不代表真实学习负担或教学质量；未分配课程可能影响结果。",
         "不生成加权总分或自动决定最佳方案，保留各指标供人工取舍。"
       ),
-      fingerprint,
+      store.planVersion(base),
       common.selectedIds(),
-      common.timetable()
+      common.timetable(),
+      baseline.graph.coverage()
     );
   }
 
@@ -217,7 +217,8 @@ public record ScheduleInsightsService(Store store, ScheduleService schedule, Obj
       Math.round(Math.sqrt(variance) * 100.0) / 100.0,
       p.afterCredits().semesters(),
       p.afterCredits().unallocatedIds().size(),
-      p.afterConflicts()
+      p.afterConflicts(),
+      List.copyOf(trial.moves.values())
     );
   }
 

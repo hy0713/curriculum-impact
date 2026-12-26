@@ -129,20 +129,13 @@ public record AnalysisService(Store store, CatalogService catalog) {
       case "SPLIT" -> flags.add("独立设课拆分");
       case "RESTRUCTURED" -> flags.add("课程或系列重组");
     }
-    if (differs(a, b, Course::name)) flags.add("名称调整");
-    if (differs(a, b, Course::code)) flags.add("代码调整");
+    boolean group = a.size() > 1 || b.size() > 1;
+    if (differs(a, b, Course::name)) flags.add(group ? "组内名称构成变化" : "名称调整");
+    if (differs(a, b, Course::code)) flags.add(group ? "组内代码构成变化" : "代码调整");
     if (sum(a).compareTo(sum(b)) != 0) flags.add(type.equals("RESTRUCTURED") ? "组内条目学分合计变化" : "学分调整");
-    if (a.size() == 1 && b.size() == 1) compareCourseTime(a.get(0), b.get(0), flags);
-    else if (differs(a, b, c -> c.semester() + c.period())) flags.add("开课时间调整");
-    if (
-      !a
-        .stream()
-        .map(Course::creditSemester)
-        .filter(Objects::nonNull)
-        .toList()
-        .equals(b.stream().map(Course::creditSemester).filter(Objects::nonNull).toList())
-    ) flags.add("学分归属学期调整");
-    if (differs(a, b, c -> c.selectionGroup() + c.included())) flags.add("修读分组或计入口径调整");
+    compareCourseTime(a, b, flags);
+    if (differs(a, b, Course::creditSemester)) flags.add("学分归属学期调整");
+    if (differs(a, b, c -> List.of(c.selectionGroup(), c.included()))) flags.add("修读分组或计入口径调整");
     return flags;
   }
 
@@ -150,19 +143,25 @@ public record AnalysisService(Store store, CatalogService catalog) {
     return courses.stream().map(Course::credits).reduce(BigDecimal.ZERO, BigDecimal::add);
   }
 
-  private static boolean differs(List<Course> a, List<Course> b, Function<Course, ?> field) {
-    if (a.size() != b.size()) return true;
-    for (int i = 0; i < a.size(); i++) if (!Objects.equals(field.apply(a.get(i)), field.apply(b.get(i)))) return true;
-    return false;
+  // Splitting one course into two changes group size, not necessarily any given attribute.
+  private static <T> boolean differs(List<Course> a, List<Course> b, Function<Course, T> field) {
+    return !a.stream().map(field).collect(Collectors.toSet()).equals(b.stream().map(field).collect(Collectors.toSet()));
   }
 
-  private static void compareCourseTime(Course old, Course next, List<String> flags) {
-    boolean periodChanged = !old.period().equals(next.period());
-    boolean hasBothPeriods = !old.period().equals("UNKNOWN") && !next.period().equals("UNKNOWN");
-    if (!old.semester().equals(next.semester()) || (periodChanged && hasBothPeriods)) {
-      flags.add("开课时间调整");
+  private static void compareCourseTime(List<Course> old, List<Course> next, List<String> flags) {
+    var periods = Collectors.groupingBy(Course::semester, Collectors.mapping(Course::period, Collectors.toSet()));
+    var before = old.stream().collect(periods);
+    var after = next.stream().collect(periods);
+    boolean changed = !before.keySet().equals(after.keySet()), uncertain = false;
+    for (String term : before.keySet()) {
+      var a = before.get(term);
+      var b = after.get(term);
+      if (b == null || a.equals(b)) continue;
+      if (a.contains("UNKNOWN") || b.contains("UNKNOWN")) uncertain = true;
+      else changed = true;
     }
-    if (periodChanged && !hasBothPeriods) flags.add("行课时间段标注变化");
+    if (changed) flags.add("开课时间调整");
+    if (uncertain) flags.add("行课时间段标注变化");
   }
 
   public Analysis analyze(AnalysisRequest r) {
@@ -171,6 +170,8 @@ public record AnalysisService(Store store, CatalogService catalog) {
     boolean hasOld = hasCourses(w, r.oldPlanId()),
       hasNew = hasCourses(w, r.newPlanId());
     boolean comparable = (hasOld && hasNew) || hasRecordedComparison(w, r);
+    var oldGraph = new Dependencies(w, r.oldPlanId());
+    var newGraph = new Dependencies(w, r.newPlanId());
     List<String> rules = new ArrayList<>(
       List.of(
         "先修关系依据方案附表，来源页码与原文名称保留；未绑定项不参与图遍历，结果覆盖范围有限。",
@@ -186,13 +187,15 @@ public record AnalysisService(Store store, CatalogService catalog) {
     return new Analysis(
       comparable ? changes(w, r.oldPlanId(), r.newPlanId()) : List.of(),
       comparable ? candidates(w, r.oldPlanId(), r.newPlanId()) : List.of(),
-      hasOld ? conflicts(w, r.oldPlanId(), r.allowSameSemesterHalves()) : List.of(),
-      hasNew ? conflicts(w, r.newPlanId(), r.allowSameSemesterHalves()) : List.of(),
+      oldGraph.check(oldGraph.courses, r.allowSameSemesterHalves(), null),
+      newGraph.check(newGraph.courses, r.allowSameSemesterHalves(), null),
       hasOld || comparable ? credits(w, r.oldPlanId(), safe(r.oldSelectedIds()), overrides(r)) : null,
       hasNew || comparable ? credits(w, r.newPlanId(), safe(r.newSelectedIds()), overrides(r)) : null,
-      hasOld ? unresolved(w, r.oldPlanId()) : 0,
-      hasNew ? unresolved(w, r.newPlanId()) : 0,
-      rules
+      oldGraph.unresolved,
+      newGraph.unresolved,
+      rules,
+      oldGraph.coverage(),
+      newGraph.coverage()
     );
   }
 
@@ -343,14 +346,6 @@ public record AnalysisService(Store store, CatalogService catalog) {
       .stream()
       .filter(c -> c.planId().equals(id))
       .toList();
-  }
-
-  private static int unresolved(Workspace w, String id) {
-    return (int) w
-      .prerequisites()
-      .stream()
-      .filter(p -> p.planId().equals(id) && p.enabled() && (p.fromId() == null || p.toId() == null))
-      .count();
   }
 
   private static List<String> safe(List<String> a) {

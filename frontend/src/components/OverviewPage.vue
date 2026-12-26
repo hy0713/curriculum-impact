@@ -11,22 +11,31 @@ const series = computed(() =>
   })),
 )
 const ceiling = computed(() => Math.max(10, Math.ceil(Math.max(...series.value.flatMap((x) => x.values)) / 10) * 10))
+const coverage = computed(() => coursePlans.value.at(-1)?.id === s.request.newPlanId
+  ? s.analysis?.newCoverage : s.analysis?.oldCoverage)
 const stats = computed(() => {
   const a = s.analysis
   const latest = coursePlans.value.at(-1)
   const errors = (latest?.id === s.request.newPlanId ? a?.newConflicts : a?.oldConflicts) || []
   return [
-    ['data', '课程总数', latest ? courses(latest.id).length : 0, latest ? latest.versionLabel + ' 版' : '无课程数据'],
-    ['changes', '已识别变更', canCompare.value ? a?.changes.filter((c) => c.status === 'CHANGED').length : '—', '对应组'],
-    ['graph', '先修待绑定', a ? a.unresolvedNew + a.unresolvedOld : null, '条关系'],
-    [
-      'alert',
-      '顺序与循环冲突',
-      a ? errors.filter((x) => x.severity === 'ERROR').length : null,
-      latest ? latest.versionLabel + ' 版' : '无课程数据',
-    ],
+    { icon: 'data', page: 'data', title: '课程总数', value: latest ? courses(latest.id).length : 0,
+      unit: latest ? latest.versionLabel + ' 版' : '无课程数据', plan: latest?.id },
+    { icon: 'changes', page: 'changes', title: '已识别变更',
+      value: canCompare.value ? a?.changes.filter((c) => c.status === 'CHANGED').length : '—', unit: '对应组' },
+    { icon: 'graph', page: 'data', title: '先修待绑定', value: a ? a.unresolvedNew + a.unresolvedOld : null,
+      unit: canCompare.value ? '条（两版合计）' : '条关系', plan: a?.unresolvedNew ? s.request.newPlanId : a?.unresolvedOld ? s.request.oldPlanId : latest?.id,
+      unbound: true },
+    { icon: 'alert', page: 'graph', title: '顺序与循环冲突',
+      value: coverage.value?.boundEdges ? errors.filter((x) => x.severity === 'ERROR').length : null,
+      unit: latest ? latest.versionLabel + ' 版' : '无课程数据', plan: latest?.id },
   ]
 })
+function openStat(item) {
+  if (item.plan) s.planId = item.plan
+  if (item.page === 'graph') s.focusId = ''
+  s.showUnbound = !!item.unbound
+  s.page = item.page
+}
 </script>
 <template>
   <section class="banner">
@@ -80,17 +89,22 @@ const stats = computed(() => {
     </svg>
   </section>
   <div class="stats">
-    <button v-for="[id, title, n, unit] in stats" :key="title" @click="s.page = id">
-      <span class="tile"><Icon :name="id" /></span>
+    <button v-for="item in stats" :key="item.title" @click="openStat(item)">
+      <span class="tile"><Icon :name="item.icon" /></span>
       <span>
-        {{ title }}
+        {{ item.title }}
         <span class="figure">
-          <b>{{ n ?? '—' }}</b>
-          {{ unit }}
+          <b>{{ item.value ?? '—' }}</b>
+          {{ item.unit }}
         </span>
       </span>
     </button>
   </div>
+  <p v-if="coverage?.courses" class="coverage-line">
+    <strong>{{ coursePlans.at(-1)?.versionLabel }} 版先修覆盖</strong>
+    {{ coverage.linkedCourses }} / {{ coverage.courses }} 门课程 · {{ coverage.boundEdges }} 条已绑定关系
+    <span>{{ coverage.boundEdges ? '未覆盖课程需另行核实。' : '暂无可检查关系，无法判断先修顺序。' }}</span>
+  </p>
   <div class="dashboard">
     <section class="panel">
       <div class="section-heading">

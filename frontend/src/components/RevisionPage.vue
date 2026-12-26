@@ -153,6 +153,11 @@ function removeEdge(edge) {
 onMounted(() =>
   perform(async () => {
     entries.value = await api('/revisions')
+    if (s.openRevisionId) {
+      const id = s.openRevisionId
+      s.openRevisionId = ''
+      apply(await api(`/revisions/${id}`))
+    }
   }),
 )
 </script>
@@ -161,7 +166,7 @@ onMounted(() =>
   <div class="page-title">
     <div>
       <h1>培养方案修订</h1>
-      <p>从原版或已定版方案建立草稿，校验通过后定版并导出前后差异。</p>
+      <p>从原版或已定版方案建立草稿，也可从课程试调表转入。复核后定版并导出前后差异。</p>
     </div>
   </div>
   <p v-if="error && !editing" class="notice error" role="alert">{{ error }}</p>
@@ -209,6 +214,9 @@ onMounted(() =>
           <h2>{{ detail.entry.name }}</h2>
           <p class="small muted">
             基线为 {{ detail.baseline.label }}，快照建立于 {{ new Date(detail.entry.createdAt).toLocaleString() }}
+          </p>
+          <p v-if="detail.baseline.trial" class="small muted">
+            由课程试调创建 · 原方案数据标记 {{ detail.baseline.trial.planVersion }} · 个人上课时间、重修提醒仅保留在试调中
           </p>
         </div>
         <span class="badge" :class="locked ? 'UNCHANGED' : 'PENDING'">{{ locked ? '已定版' : '草稿' }}</span>
@@ -356,7 +364,7 @@ onMounted(() =>
       </div>
     </details>
 
-    <RevisionReview :review="detail.review" />
+    <RevisionReview :review="detail.review" :parent-credits="detail.baseline.parentCredits" />
     <section v-if="!locked" class="panel">
       <div class="section-heading">
         <h2>定版</h2>

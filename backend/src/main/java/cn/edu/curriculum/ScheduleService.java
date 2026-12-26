@@ -17,7 +17,9 @@ public record ScheduleService(Store store, JdbcTemplate jdbc, ObjectMapper mappe
   }
 
   public SchedulePreview preview(ScheduleRequest r) {
-    return trial(r).preview(true);
+    CatalogService.require(r != null, "请提供试调设置");
+    var source = store.slice(r.planId(), null);
+    return new Trial(source, r, timetable).preview(true, store.planVersion(source));
   }
 
   public List<Scenario> scenarios() {

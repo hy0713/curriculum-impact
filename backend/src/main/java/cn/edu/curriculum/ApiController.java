@@ -176,6 +176,11 @@ public record ApiController(
     return revisionService.create(input);
   }
 
+  @PostMapping("/revisions/from-trial")
+  public Detail fromTrial(@RequestBody FromTrial input) {
+    return revisionService.fromTrial(input);
+  }
+
   @GetMapping("/revisions/{id}")
   public Detail detail(@PathVariable String id) {
     return revisionService.detail(id);

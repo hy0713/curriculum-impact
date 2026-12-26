@@ -27,4 +27,4 @@ if (Test-Path -LiteralPath $static) {
 $goals = @('-q', 'package')
 if ($SkipTests) { $goals += '-DskipTests' }
 Invoke-ProjectMaven -Goals $goals
-Write-Host "构建完成：$ProjectRoot\backend\target\curriculum-impact-0.1.0.jar"
+Write-Host "构建完成：$ProjectJar"

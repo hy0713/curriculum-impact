@@ -17,7 +17,7 @@ class RevisionAnalysis {
 
   private record Snapshot(Dependencies graph, Map<String, Prerequisite> edges, List<Conflict> checks, CreditSummary credits) {}
 
-  private static Snapshot snapshot(Plan plan, Draft data, Draft settings) {
+  private static Snapshot snapshot(Plan plan, Draft data, Draft settings, Map<String, Integer> overrides) {
     var w = new Workspace(List.of(plan), data.courses(), data.prerequisites(), List.of());
     var graph = new Dependencies(w, plan.id());
     var checks = graph.check(graph.courses, settings.allowSameSemesterHalves(), null);
@@ -41,18 +41,21 @@ class RevisionAnalysis {
       );
     }
     var selected = settings.selectedIds().stream().filter(graph.courses::containsKey).toList();
-    var credits = Credits.calculate(data.courses(), plan.id(), selected, Map.of());
+    var credits = Credits.calculate(data.courses(), plan.id(), selected, overrides);
     Map<String, Prerequisite> edges = new LinkedHashMap<>();
     data.prerequisites().forEach(e -> edges.put(e.id(), e));
     return new Snapshot(graph, edges, checks, credits);
   }
 
   Review review(Baseline baseline, Draft draft) {
-    var before = snapshot(baseline.plan(), baseline.data(), draft);
-    var after = snapshot(baseline.plan(), draft, draft);
+    var before = snapshot(baseline.plan(), baseline.data(), draft,
+      baseline.trial() == null ? Map.of() : baseline.trial().semesterOverrides());
+    var after = snapshot(baseline.plan(), draft, draft, Map.of());
     var courses = diff(before.graph.courses, after.graph.courses, Course::name, this::courseFields);
     var edges = diff(before.edges, after.edges, e -> e.fromName() + " → " + e.toName(), this::edgeFields);
     var warnings = new ArrayList<>(after.credits.warnings());
+    var coverage = after.graph.coverage();
+    if (coverage.boundEdges() == 0) warnings.add("缺少可检查关系，先修顺序需由教师另行核实。");
     var blockers = new ArrayList<Conflict>();
     for (var check : after.checks) {
       if (check.severity().equals("ERROR")) blockers.add(check);
@@ -70,7 +73,8 @@ class RevisionAnalysis {
       Trial.difference(after.checks, before.checks),
       Trial.difference(before.checks, after.checks),
       warnings,
-      impacts
+      impacts,
+      coverage
     );
   }
 

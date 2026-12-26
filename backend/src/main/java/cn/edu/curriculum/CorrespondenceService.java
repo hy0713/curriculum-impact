@@ -7,48 +7,21 @@ import static cn.edu.curriculum.Model.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.*;
 import java.util.stream.Collectors;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.*;
-import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-@Order(2)
-public class CorrespondenceService implements ApplicationRunner {
+public class CorrespondenceService {
 
   private final Store store;
   private final CatalogService catalog;
   private final ObjectMapper mapper;
-  private final boolean seed;
 
-  public CorrespondenceService(Store s, CatalogService c, ObjectMapper m, @Value("${app.seed:true}") boolean seed) {
+  public CorrespondenceService(Store s, CatalogService c, ObjectMapper m) {
     store = s;
     catalog = c;
     mapper = m;
-    this.seed = seed;
-  }
-
-  @Override
-  @Transactional
-  public void run(ApplicationArguments args) throws Exception {
-    if (seed) reviewCanonicalData();
-    if (
-      seed &&
-      store
-        .correspondences()
-        .stream()
-        .noneMatch(c -> c.oldPlanId().equals("2022") && c.newPlanId().equals("2026")) &&
-      store
-        .plans()
-        .stream()
-        .anyMatch(p -> p.id().equals("2022")) &&
-      store
-        .plans()
-        .stream()
-        .anyMatch(p -> p.id().equals("2026"))
-    ) infer("2022", "2026");
   }
 
   @Transactional
@@ -136,7 +109,7 @@ public class CorrespondenceService implements ApplicationRunner {
       ids.addAll(c.newCourseIds());
       if (
         ids.stream().noneMatch(used::contains) &&
-        ids.stream().allMatch(id -> actual.containsKey(id) && reference.containsKey(id) && actual.get(id).name().equals(reference.get(id).name()))
+        ids.stream().allMatch(id -> actual.containsKey(id) && reference.containsKey(id) && sameCourse(actual.get(id), reference.get(id)))
       ) {
         store.saveCorrespondence(c);
         used.addAll(ids);

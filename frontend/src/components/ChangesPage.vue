@@ -51,7 +51,7 @@ const sum = (list) => list.reduce((n, c) => n + Number(c.credits), 0)
             <tr v-for="r in rows" :key="r.id">
               <td>
                 <span class="badge" :class="r.status">{{ statuses[r.status] }}</span>
-                <small>{{ correspondenceTypes[r.correspondenceType] }}</small>
+                <small v-if="r.status !== 'PENDING'">{{ correspondenceTypes[r.correspondenceType] }}</small>
               </td>
               <td v-for="(side, index) in [r.oldCourses, r.newCourses]" :key="index">
                 <article v-for="c in side" :key="c.id" class="group-course">
@@ -72,7 +72,7 @@ const sum = (list) => list.reduce((n, c) => n + Number(c.credits), 0)
                   <p class="small muted">{{ r.evidence }}</p>
                 </details>
                 <small v-if="r.correspondenceType === 'RESTRUCTURED'">备选条目合计不等于毕业修读要求。</small>
-                <small v-if="r.status === 'PENDING'">新增数据尚未建立对应。</small>
+                <small v-if="r.status === 'PENDING'">需核对另一版目录，暂不判断增删。</small>
               </td>
               <td><button class="link" @click="chooseCourse((r.newCourse || r.oldCourse).id)">查看影响 →</button></td>
             </tr>

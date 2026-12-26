@@ -1,5 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
+$ProjectVersion = ([xml](Get-Content -LiteralPath (Join-Path $ProjectRoot 'backend\pom.xml') -Raw -Encoding UTF8)).project.version
+$ProjectJar = Join-Path $ProjectRoot "backend\target\curriculum-impact-$ProjectVersion.jar"
 $RuntimeDir = Join-Path $ProjectRoot '.runtime'
 New-Item -ItemType Directory -Force -Path $RuntimeDir | Out-Null
 $env:TEMP = Join-Path $RuntimeDir 'temp'

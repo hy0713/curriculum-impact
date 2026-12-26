@@ -5,6 +5,10 @@ CREATE TABLE IF NOT EXISTS curriculum_plan (
  version_label VARCHAR(50) NOT NULL, source VARCHAR(300) NOT NULL,
  graduation_credits DECIMAL(8,2) NOT NULL, direction_rule VARCHAR(1000) NOT NULL
 );
+CREATE TABLE IF NOT EXISTS plan_seed_state (
+ plan_id VARCHAR(64) PRIMARY KEY, origin VARCHAR(20) NOT NULL,
+ FOREIGN KEY (plan_id) REFERENCES curriculum_plan(id) ON DELETE CASCADE
+);
 CREATE TABLE IF NOT EXISTS course (
  id VARCHAR(64) PRIMARY KEY, plan_id VARCHAR(64) NOT NULL, code VARCHAR(80) NOT NULL,
  name VARCHAR(200) NOT NULL, credits DECIMAL(8,2) NOT NULL,

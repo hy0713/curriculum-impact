@@ -16,11 +16,8 @@ const dragged = ref(null),
   over = ref('')
 const search = ref(''),
   onlySelected = ref(!props.showAll)
-const lanes = [
-  { id: 'FIRST', name: '上半学期' },
-  { id: 'SECOND', name: '下半学期' },
-  { id: 'OTHER', name: '全学期 / 未注明' },
-]
+const lanes = Object.entries(periods).map(([id, name]) => ({ id, name }))
+const placementLabels = { GREEN: '已检查无冲突', YELLOW: '需核实', RED: '先修冲突', GRAY: '缺少可检查关系' }
 const moved = computed(() => new Set(props.moves.map((m) => m.courseId)))
 const board = computed(() => {
   const selected = new Set(props.selectedIds)
@@ -30,8 +27,7 @@ const board = computed(() => {
     if (!course.name.toLowerCase().includes(query)) continue
     if (onlySelected.value && course.selectionGroup !== 'REQUIRED' && !selected.has(course.id)) continue
     const sem = fixedSemester(course)
-    const lane = ['FULL', 'UNKNOWN'].includes(course.period) ? 'OTHER' : course.period
-    const key = sem ? sem + lane : 'pending'
+    const key = sem ? sem + course.period : 'pending'
     if (!groups.has(key)) groups.set(key, [])
     groups.get(key).push(course)
   }
@@ -49,13 +45,13 @@ function placement(semester, lane) {
   return props.preflightBusy
     ? null
     : props.preflight?.placements.find(
-        (p) => p.semester === String(semester) && p.period === (lane === 'OTHER' ? 'UNKNOWN' : lane),
+        (p) => p.semester === String(semester) && p.period === lane,
       )
 }
 function drop(event, semester, lane) {
   const id = event.dataTransfer.getData('text/plain') || dragged.value
   if (!props.readOnly && !props.busy && props.courses.some((c) => c.id === id))
-    emit('move', id, semester, lane === 'OTHER' ? 'UNKNOWN' : lane)
+    emit('move', id, semester, lane)
   dragged.value = null
   over.value = ''
 }
@@ -98,18 +94,21 @@ function drop(event, semester, lane) {
           v-for="lane in lanes"
           :key="lane.id"
           class="schedule-lane"
+          :data-period="lane.id"
           :class="[placement(semester, lane.id)?.state, { 'drag-over': over === `${semester}-${lane.id}` }]"
           :title="placement(semester, lane.id)?.reasons.join('\n')"
           @dragover.prevent="over = `${semester}-${lane.id}`"
           @dragleave.self="over = ''"
           @drop.prevent="drop($event, semester, lane.id)"
         >
-          <span class="lane-label">{{ lane.name }}</span>
-          <span v-if="placement(semester, lane.id)" class="placement-label">
-            {{ { GREEN: '已知规则可考虑', YELLOW: '需核实', RED: '先修冲突' }[placement(semester, lane.id).state] }}
-            <b v-if="placement(semester, lane.id).reminders.length">
-              · 时间提醒 {{ placement(semester, lane.id).reminders.length }}
+          <span class="lane-label">
+            {{ lane.name }}
+            <b v-if="placement(semester, lane.id)?.reminders.length" class="lane-reminder">
+              提醒 {{ placement(semester, lane.id).reminders.length }}
             </b>
+          </span>
+          <span class="placement-label">
+            {{ placementLabels[placement(semester, lane.id)?.state] }}
           </span>
           <button
             v-for="c in cards(semester, lane.id)"

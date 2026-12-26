@@ -1,17 +1,18 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { api } from '../api'
-import { s, courses, course, action, refresh, notify, activePlans } from '../store'
+import { s, courses, course, action, refresh, notify, activePlans, resetReplacedPlan } from '../store'
 import RecordEditor from './RecordEditor.vue'
 import { periods, newRecord } from '../domain'
-const tab = ref('courses'),
+const tab = ref(s.showUnbound ? 'prerequisites' : 'courses'),
   search = ref(''),
-  onlyUnresolved = ref(false),
+  onlyUnresolved = ref(s.showUnbound),
   editing = ref(null),
   isNew = ref(false),
   file = ref(null),
   replace = ref(false),
   uploadKind = ref('courses')
+s.showUnbound = false
 const rows = computed(() =>
   courses(s.planId).filter((c) => `${c.name}${c.code}`.toLowerCase().includes(search.value.toLowerCase())),
 )
@@ -19,7 +20,7 @@ const edges = computed(() =>
   s.workspace.prerequisites.filter(
     (e) =>
       e.planId === s.planId &&
-      (!onlyUnresolved.value || !e.fromId || !e.toId) &&
+      (!onlyUnresolved.value || (e.enabled && (!e.fromId || !e.toId))) &&
       `${e.fromName}${e.toName}`.toLowerCase().includes(search.value.toLowerCase()),
   ),
 )
@@ -37,22 +38,25 @@ async function save(data) {
 }
 async function upload() {
   if (!file.value) return
+  const planId = s.planId
+  const replacing = replace.value && uploadKind.value === 'courses'
   if (
-    replace.value &&
-    uploadKind.value === 'courses' &&
-    !window.confirm('替换会清空当前版本的课程、先修关系、涉及的课程对应和本版本试调。建议先导出备份。继续替换？')
+    replacing &&
+    !window.confirm(
+      `替换 ${planId} 版将清除该版课程、先修关系、相关课程对应、已存及未保存的试调，以及本页该版选课和时间设置。\n` +
+      '导出的课程和先修 CSV 无法还原对应和试调。原有修订快照保留。确定替换？',
+    )
   )
     return
   await action(async () => {
     const form = new FormData()
     form.append('file', file.value)
     const result = await api(
-      `/plans/${s.planId}/import/${uploadKind.value}?replace=${replace.value && uploadKind.value === 'courses'}`,
+      `/plans/${planId}/import/${uploadKind.value}?replace=${replacing}`,
       form,
     )
-    s.moves = []
-    s.impact = null
-    s.focusId = ''
+    if (replacing) resetReplacedPlan(planId)
+    replace.value = false
     await refresh()
     notify(`已导入 ${result.imported} 条记录`)
   })
@@ -65,7 +69,7 @@ async function upload() {
       <h1>课程与先修数据</h1>
       <p>保留原文、来源和独立记录编号；教师补充规则后可随时修改。</p>
     </div>
-    <select v-model="s.planId" aria-label="数据版本">
+    <select v-model="s.planId" aria-label="数据版本" :disabled="s.busy" @change="replace = false">
       <option v-for="p in activePlans" :key="p.id" :value="p.id">{{ p.name }}</option>
     </select>
   </div>
@@ -78,7 +82,7 @@ async function upload() {
       <span class="muted">UTF-8 CSV · 单文件不超过5MB · 校验失败整批回滚</span>
     </div>
     <div class="toolbar">
-      <select v-model="uploadKind" aria-label="导入类型">
+      <select v-model="uploadKind" aria-label="导入类型" :disabled="s.busy" @change="replace = false">
         <option value="courses">课程表</option>
         <option value="prerequisites">先修关系表</option>
       </select>
@@ -119,6 +123,12 @@ async function upload() {
         <input v-model="onlyUnresolved" type="checkbox" />
         仅看待绑定项
       </label>
+        <template v-if="tab === 'prerequisites' && onlyUnresolved && s.analysis">
+          <button v-for="p in activePlans" :key="p.id" class="link" :disabled="p.id === s.planId || s.busy"
+                  @click="s.planId = p.id; replace = false; search = ''">
+            {{ p.versionLabel }} 版待绑定 {{ p.id === s.request.oldPlanId ? s.analysis.unresolvedOld : s.analysis.unresolvedNew }} 条
+          </button>
+        </template>
       <span v-if="tab === 'prerequisites'" class="small muted">名称绑定用于解析原文，不额外推断未记录关系。</span>
     </div>
     <div class="table-wrap">

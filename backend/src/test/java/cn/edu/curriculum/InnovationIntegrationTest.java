@@ -31,12 +31,12 @@ class InnovationIntegrationTest {
     }
     @Test void originalFirstReleaseDatasetIsCorrectedWithoutRenumbering()throws Exception{
         jdbc.update("DELETE FROM course WHERE id='2026-C083'");assertThat(store.courses()).hasSize(161);
-        new CatalogService(store,mapper,true).run(new org.springframework.boot.DefaultApplicationArguments(new String[0]));
+        new SeedInstaller(store, mapper, correspondence, true).run(new org.springframework.boot.DefaultApplicationArguments(new String[0]));
         assertThat(store.courses().stream().filter(course -> Set.of("2022","2026").contains(course.planId()))).hasSize(162);
         assertThat(c("数据库原理及应用A").id()).isEqualTo("2026-C046");
     }
     @Test void additionalProgramLoadsIntoExistingDatabaseAndKeepsSameMajorBoundaries()throws Exception{
-        CatalogService initializer=new CatalogService(store,mapper,true);
+        var initializer=new SeedInstaller(store, mapper, correspondence, true);
         var args=new org.springframework.boot.DefaultApplicationArguments(new String[0]);
         var original=store.courses();
         initializer.run(args);
@@ -75,13 +75,15 @@ class InnovationIntegrationTest {
         assertThat(pySlots.placements()).anySatisfy(x->{assertThat(x.semester()).isEqualTo("2");assertThat(x.period()).isEqualTo("SECOND");assertThat(x.state()).isEqualTo("GREEN");assertThat(x.reminders()).isNotEmpty();});
     }
     @Test void collegeReviewUpgradesOldDefaultsAndKeepsTeacherEdits() throws Exception {
-        var initializer = new CatalogService(store, mapper, true);
+        var initializer = new SeedInstaller(store, mapper, correspondence, true);
         var args = new org.springframework.boot.DefaultApplicationArguments();
         initializer.run(args);
         com.fasterxml.jackson.databind.JsonNode baseline;
         try (var stream = new ClassPathResource("seed/college-review-baseline.json").getInputStream()) {
             baseline = mapper.readTree(stream);
         }
+        // This fixture predates the one-time migration marker.
+        jdbc.update("DELETE FROM plan_seed_state WHERE plan_id NOT IN ('2022','2026')");
         var originalCourses = Arrays.asList(mapper.treeToValue(baseline.get("courses"), Course[].class));
         String met = "MET-2018-CS001A", robot = "ROB-2020-MC108A";
         originalCourses.stream().filter(c -> Set.of(met, robot).contains(c.id())).forEach(store::updateCourse);
@@ -101,7 +103,7 @@ class InnovationIntegrationTest {
         assertThat(store.workspace()).isEqualTo(installed);
     }
     @Test void automationCollegeDistinguishesComparisonFromSingleVersionAnalysis() throws Exception {
-        new CatalogService(store, mapper, true).run(new org.springframework.boot.DefaultApplicationArguments());
+        new SeedInstaller(store, mapper, correspondence, true).run(new org.springframework.boot.DefaultApplicationArguments());
         Set<String> automationPlans = Set.of("AUT-2018", "AUT-2020", "MEC-2018", "MEC-2020",
                 "ELE-2018", "ELE-2020", "MET-2018", "ROB-2018", "ROB-2020");
         assertThat(store.plans()).filteredOn(plan -> automationPlans.contains(plan.id())).hasSize(9);
@@ -135,7 +137,7 @@ class InnovationIntegrationTest {
         assertThat(reports.report(metrology, "MET-2018-MA001A")).contains("测控技术与仪器 2018版", "已绑定的关联路径");
     }
     @Test void automationCollegeOptionRulesUseTheSelectedCourses() throws Exception {
-        new CatalogService(store, mapper, true).run(new org.springframework.boot.DefaultApplicationArguments());
+        new SeedInstaller(store, mapper, correspondence, true).run(new org.springframework.boot.DefaultApplicationArguments());
         Workspace workspace = store.workspace();
         var doubleSelection = analysis.credits(workspace, "AUT-2020",
                 List.of("AUT-2020-AM116A", "AUT-2020-EI005A"), Map.of());

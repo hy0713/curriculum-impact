@@ -22,6 +22,8 @@ const views = new Map()
 const empty = { plans: [], courses: [], prerequisites: [], mappings: [], correspondences: [] }
 export const s = reactive({
   page: 'overview',
+  showUnbound: false,
+  openRevisionId: '',
   workspace: empty,
   loading: true,
   busy: false,
@@ -36,7 +38,14 @@ export const s = reactive({
     semesterOverrides: settings.semesterOverrides || {},
     allowSameSemesterHalves: settings.allowSameSemesterHalves !== false,
   },
-  moves: [],
+  movesByPlan: {},
+  trialNames: {},
+  get moves() {
+    return this.movesByPlan[this.boardPlanId] || []
+  },
+  set moves(value) {
+    this.movesByPlan[this.boardPlanId] = value
+  },
   planId: '2026',
   boardPlanId: '2026',
   timetables: read('timetables'),
@@ -80,8 +89,8 @@ export function selectMajor(major) {
   const old = plans.length > 1 ? plans[0].id : '',
     next = plans.at(-1).id
   const id = plans.findLast((p) => courses(p.id).length)?.id || next
-  views.set(activeMajor.value, { planId: s.planId, boardPlanId: s.boardPlanId, moves: s.moves })
-  const view = views.get(major) || { planId: id, boardPlanId: id, moves: [] }
+  views.set(activeMajor.value, { planId: s.planId, boardPlanId: s.boardPlanId })
+  const view = views.get(major) || { planId: id, boardPlanId: id }
   Object.assign(s.request, {
     oldPlanId: old,
     newPlanId: next,
@@ -89,13 +98,25 @@ export function selectMajor(major) {
     newSelectedIds: valid(next, choices[next]),
   })
   Object.assign(s, view, { focusId: '', preflightId: '', analysis: null, preview: null, error: '' })
-  pruneMoves()
 }
 function pruneMoves() {
-  s.moves = s.moves.filter((m) => {
-    const c = course(m.courseId)
-    return c?.planId === s.boardPlanId && (c.semester !== m.semester || c.period !== m.period)
-  })
+  for (const [planId, moves] of Object.entries(s.movesByPlan)) {
+    s.movesByPlan[planId] = moves.filter((m) => {
+      const c = course(m.courseId)
+      return c?.planId === planId && (c.semester !== m.semester || c.period !== m.period)
+    })
+  }
+}
+export function resetReplacedPlan(id) {
+  delete s.movesByPlan[id]
+  delete s.trialNames[id]
+  s.timetables[id] = []
+  choices[id] = []
+  s.request[id === s.request.oldPlanId ? 'oldSelectedIds' : 'newSelectedIds'] = []
+  for (const c of courses(id)) delete s.request.semesterOverrides[c.id]
+  if (s.boardPlanId === id) s.preflightId = ''
+  s.focusId = ''
+  s.impact = null
 }
 let timer,
   actions = 0
@@ -174,6 +195,10 @@ const preflight = task('preflight', () =>
   api('/scenarios/preflight', { courseId: s.preflightId, request: scheduleRequest() }),
 )
 let repairVersion = 0
+export function discardRepairs() {
+  repairVersion++
+  s.repairs = null
+}
 export async function refresh() {
   await Promise.all([reloadWorkspace(), api('/scenarios').then((list) => (s.scenarios = list))])
 }
@@ -265,7 +290,6 @@ watch([trialKey, () => s.refreshVersion, () => s.page === 'schedule'], () => {
   preview(s.page === 'schedule', 80)
 })
 watch([trialKey, () => s.refreshVersion, () => s.preflightId], () => {
-  repairVersion++
-  s.repairs = null
+  discardRepairs()
   preflight(!!s.preflightId, 100)
 })

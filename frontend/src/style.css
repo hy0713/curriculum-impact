@@ -212,6 +212,17 @@ summary { font-weight:600 }
 }
 
 .violet { background:#7374dc }
+.legend-dot.full { background:#7283ad }
+.GRAY { background:#e9edf3; color:#495970 }
+.placement-result { border-radius:8px; padding:9px 12px }
+/* Keep drop targets stationary when asynchronous preflight results arrive. */
+.preflight-detail { height:6.3rem; overflow:auto }
+.preflight-detail p:first-child { margin-top:0 }
+.board-panel .placement-label { min-height:1.6em }
+.lane-reminder { float:right; font-weight:600; font-size:11px }
+@media(max-width:768px){ .preflight-detail { height:auto; max-height:10rem } }
+.coverage-line { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; color:#465e74; font-size:13px; margin:0 2px }
+.coverage-line span { color:var(--muted) }
 .course-check b { margin-left:auto }
 .credit-term-detail>div,.selection-group summary { display:flex; gap:9px; justify-content:space-between; flex-wrap:wrap }
 .allocation-list label { display:grid; grid-template-columns:1fr minmax(110px,42%); border-top:1px solid var(--line) }

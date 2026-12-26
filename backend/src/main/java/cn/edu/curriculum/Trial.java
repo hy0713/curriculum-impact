@@ -51,27 +51,7 @@ final class Trial {
 
   void place(ScheduleMove m) {
     Course c = graph.courses.get(m.courseId());
-    times.put(
-      c.id(),
-      unchanged(m)
-        ? c
-        : new Course(
-            c.id(),
-            c.planId(),
-            c.code(),
-            c.name(),
-            c.credits(),
-            m.semester(),
-            m.period(),
-            c.selectionGroup(),
-            c.module(),
-            c.included(),
-            Integer.valueOf(m.semester()),
-            c.source(),
-            c.sourcePage(),
-            c.note()
-          )
-    );
+    times.put(c.id(), unchanged(m) ? c : c.withTiming(m.semester(), m.period(), Integer.valueOf(m.semester())));
   }
 
   void apply(Map<String, ScheduleMove> state) {
@@ -101,6 +81,10 @@ final class Trial {
   }
 
   SchedulePreview preview(boolean impact) {
+    return preview(impact, null);
+  }
+
+  SchedulePreview preview(boolean impact, String planVersion) {
     var courses = List.copyOf(times.values());
     var initial = timetable.warnings(graph.courses, request);
     if (moves.isEmpty()) return new SchedulePreview(
@@ -114,7 +98,9 @@ final class Trial {
       List.of(),
       graph.unresolved,
       initial,
-      initial
+      initial,
+      graph.coverage(),
+      planVersion
     );
     var after = problems(null);
     var paths = new ArrayList<ImpactNode>();
@@ -136,7 +122,9 @@ final class Trial {
       paths,
       graph.unresolved,
       initial,
-      warnings()
+      warnings(),
+      graph.coverage(),
+      planVersion
     );
   }
 }

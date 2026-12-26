@@ -25,7 +25,11 @@ public final class Model {
     String source,
     int sourcePage,
     String note
-  ) {}
+  ) {
+    Course withTiming(String term, String part, Integer allocation) {
+      return new Course(id, planId, code, name, credits, term, part, selectionGroup, module, included, allocation, source, sourcePage, note);
+    }
+  }
 
   public record Prerequisite(
     String id,
@@ -97,7 +101,7 @@ public final class Model {
         note,
         a == null ? List.of() : List.of(a),
         b == null ? List.of() : List.of(b),
-        a == null ? "ADDED" : b == null ? "REMOVED" : "EQUIVALENT",
+        status.equals("PENDING") ? "PENDING" : a == null ? "ADDED" : b == null ? "REMOVED" : "EQUIVALENT",
         status.equals("PENDING") ? "PENDING" : "CONFIRMED",
         "",
         note
@@ -118,6 +122,8 @@ public final class Model {
   ) {}
 
   public record SemesterCredit(int semester, BigDecimal credits, List<String> courseIds) {}
+
+  public record Coverage(int courses, int linkedCourses, int boundEdges, int unresolved) {}
 
   public record CreditSummary(
     String planId,
@@ -147,7 +153,9 @@ public final class Model {
     CreditSummary newCredits,
     int unresolvedOld,
     int unresolvedNew,
-    List<String> rules
+    List<String> rules,
+    Coverage oldCoverage,
+    Coverage newCoverage
   ) {}
 
   public record ImpactNode(
@@ -222,7 +230,9 @@ public final class Model {
     List<ImpactNode> affected,
     int unresolved,
     List<TimeWarning> beforeTimeWarnings,
-    List<TimeWarning> timeWarnings
+    List<TimeWarning> timeWarnings,
+    Coverage coverage,
+    String planVersion
   ) {}
 
   public record Scenario(String id, String name, String planId, String payload, String createdAt) {}
@@ -233,7 +243,7 @@ public final class Model {
 
   public record Placement(String semester, String period, String state, List<Conflict> problems, List<TimeWarning> reminders, List<String> reasons) {}
 
-  public record Preflight(String courseId, List<Placement> placements, String scope) {}
+  public record Preflight(String courseId, List<Placement> placements, String scope, int checkedEdges) {}
 
   public record RepairRequest(ScheduleRequest request, String courseId, boolean keepSelectedMove, int maxExtraCourses) {}
 
@@ -272,7 +282,8 @@ public final class Model {
     double creditDeviation,
     List<SemesterCredit> semesters,
     int unallocatedCount,
-    List<Conflict> problems
+    List<Conflict> problems,
+    List<ScheduleMove> moves
   ) {}
 
   public record Comparison(
@@ -280,6 +291,7 @@ public final class Model {
     List<String> rules,
     String dataFingerprint,
     List<String> selectedIds,
-    List<TimetableEntry> timetable
+    List<TimetableEntry> timetable,
+    Coverage coverage
   ) {}
 }

@@ -2,7 +2,7 @@
 . (Join-Path $PSScriptRoot 'common.ps1')
 Set-Location -LiteralPath $ProjectRoot
 $javaPath = Set-ProjectJava
-$jar = Join-Path $ProjectRoot 'backend\target\curriculum-impact-0.1.0.jar'
+$jar = $ProjectJar
 if ($Rebuild -and -not $PrepareOnly) { & (Join-Path $PSScriptRoot 'stop.ps1') }
 if ($Rebuild -or -not (Test-Path -LiteralPath $jar)) { & (Join-Path $PSScriptRoot 'build.ps1') -SkipTests }
 if ($PrepareOnly) { Write-Host '构建及环境检查完成，未启动服务。'; exit 0 }

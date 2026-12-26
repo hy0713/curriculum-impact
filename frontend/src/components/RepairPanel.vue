@@ -1,10 +1,13 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { s, course, repair, notify } from '../store'
+import { ref, computed, watch, onUnmounted } from 'vue'
+import { s, course, repair, notify, discardRepairs } from '../store'
 import { periods } from '../domain'
 const keep = ref(true),
   maxExtra = ref(1)
 const enabled = computed(() => s.preflightId && s.preview?.introduced.some((x) => x.severity === 'ERROR'))
+watch([keep, maxExtra], discardRepairs, { flush: 'sync' })
+onUnmounted(discardRepairs)
+const restored = (fix) => s.moves.filter((m) => !fix.moves.some((next) => next.courseId === m.courseId))
 function apply(fix) {
   s.moves = fix.moves.map((x) => ({ ...x }))
   notify('已采用候选调整，请查看重新计算的校验结果；原方案未改变')
@@ -49,12 +52,15 @@ function apply(fix) {
           <p v-for="m in fix.moves" :key="m.courseId" class="small">
             {{ course(m.courseId)?.name }} → 第{{ m.semester }}学期 · {{ periods[m.period] }}
           </p>
+          <p v-for="m in restored(fix)" :key="'undo-' + m.courseId" class="small text-danger">
+            撤回「{{ course(m.courseId)?.name }}」的试调，恢复原方案位置
+          </p>
           <p class="small muted">{{ fix.explanation }}</p>
           <small>
             累计位移 {{ fix.displacement }}（原文可选学期最近距离＋已知时间段差0.5） · 待核实 {{ fix.reviewCount }} ·
             非强制提醒 {{ fix.reminderCount }}
           </small>
-          <button class="secondary" @click="apply(fix)">采用候选 {{ index + 1 }}</button>
+          <button class="secondary" :disabled="s.busy || s.previewBusy" @click="apply(fix)">采用候选 {{ index + 1 }}</button>
         </article>
       </div>
     </template>
