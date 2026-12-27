@@ -10,7 +10,16 @@ test('correspondence can be disabled and re-enabled with history retained',async
       await refreshGate
       await route.continue()
     }, { times: 1 })
-    await page.getByRole('button',{name:'停用',exact:true}).click();await expect(page.locator('.correspondence-table tbody tr')).toHaveCount(0)
+    const disable = page.getByRole('button',{name:'停用',exact:true})
+    page.once('dialog', async dialog => {
+      expect(dialog.message()).toContain('Python程序设计')
+      await dialog.dismiss()
+    })
+    await disable.click()
+    await expect(page.locator('.correspondence-table tbody tr')).toHaveCount(1)
+    page.once('dialog', dialog => dialog.accept())
+    await disable.click()
+    await expect(page.locator('.correspondence-table tbody tr')).toHaveCount(0)
     await page.getByLabel('对应状态').selectOption('REJECTED');await expect(page.locator('.correspondence-table tbody tr')).toHaveCount(1)
     await page.getByRole('button',{name:'编辑',exact:true}).click()
     await expect(page.getByRole('dialog')).toBeVisible()

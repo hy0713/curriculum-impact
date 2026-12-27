@@ -284,7 +284,7 @@ watch([() => s.focusId, () => s.refreshVersion, s.request], ([id], [old]) => {
   if (!id || id === old) impact(!!id, 120)
 })
 watch(s.timetables, (value) => localStorage.setItem('curriculum-timetables', JSON.stringify(value)))
-const trialKey = computed(() => JSON.stringify(scheduleRequest()))
+export const trialKey = computed(() => JSON.stringify(scheduleRequest()))
 watch([trialKey, () => s.refreshVersion, () => s.page === 'schedule'], () => {
   s.comparison = null
   preview(s.page === 'schedule', 80)

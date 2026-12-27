@@ -42,12 +42,44 @@ export function moveCourse(moves, course, semester, period) {
   if (course.semester === String(semester) && course.period === period) return remaining
   return [...remaining, { courseId: course.id, semester: String(semester), period }]
 }
-export function graphOption(courses, edges, highlightIds = []) {
+export function searchKey(text) {
+  return text.normalize('NFKC').trim().toLowerCase()
+}
+export function matchesCourse(c, query) {
+  return [c.name, c.code, c.id].some((text) => text && searchKey(text).includes(query))
+}
+export function semesterInput(text) {
+  // Preserve original dash variants already accepted by the catalogue. Never join separate digits.
+  return text.trim()
+    .replace(/[０-９／－]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+    .replace(/到|至|~|～|−/g, '-')
+    .replace(/\s*([/—–-])\s*/g, '$1')
+}
+export function graphOption(courses, edges, highlightIds = [], roam = true) {
   const visibleIds = new Set(courses.map((c) => c.id))
   const positions = new Map()
   const colors = { FIRST: '#316ed8', SECOND: '#7374dc', FULL: '#7283ad', UNKNOWN: '#8d9aaf' }
+  const data = courses.map((c) => {
+    const sem = fixedSemester(c) || 9
+    const row = positions.get(sem) || 0
+    positions.set(sem, row + 1)
+    const highlighted = highlightIds.includes(c.id)
+    return {
+      ...c,
+      x: (sem - 1) * 128,
+      y: row * 68 + (sem - 1) * 12,
+      symbolSize: highlighted ? 32 : 26,
+      itemStyle: { color: highlighted ? '#e99a3a' : colors[c.period], borderWidth: 2, borderColor: '#fff' },
+    }
+  })
+  // The graph auto-fits coordinates but not text. Keep one layout unit per CSS pixel,
+  // including ECharts' two-unit extent for a single row or column.
+  function span(axis) {
+    const values = data.map((n) => n[axis])
+    return Math.max(2, Math.max(...values) - Math.min(...values))
+  }
   return {
-    animationDurationUpdate: 250,
+    animation: false,
     tooltip: {
       renderMode: 'richText',
       formatter: (p) =>
@@ -59,36 +91,25 @@ export function graphOption(courses, edges, highlightIds = []) {
       {
         type: 'graph',
         layout: 'none',
-        roam: true,
+        width: span('x'),
+        height: span('y'),
+        roam,
         draggable: false,
-        zoom: 0.85,
+        scaleLimit: { min: 1, max: 3 },
         label: {
           show: true,
           position: 'bottom',
-          fontSize: 10,
+          fontSize: 12,
           color: '#36506e',
-          formatter: (p) => (p.name.length > 10 ? `${p.name.slice(0, 9)}…` : p.name),
+          width: 116,
+          overflow: 'truncate',
+          ellipsis: '…',
         },
         emphasis: { focus: 'adjacency', lineStyle: { width: 3 } },
         edgeSymbol: ['none', 'arrow'],
         edgeSymbolSize: 7,
         lineStyle: { color: '#b1c1d4', curveness: 0.12, width: 1.2, opacity: 0.65 },
-        data: courses.map((c) => {
-          const sem = fixedSemester(c) || 9,
-            row = positions.get(sem) || 0
-          positions.set(sem, row + 1)
-          return {
-            ...c,
-            x: (sem - 1) * 180,
-            y: row * 62 + (sem - 1) * 24,
-            symbolSize: highlightIds.includes(c.id) ? 23 : 14,
-            itemStyle: {
-              color: highlightIds.includes(c.id) ? '#e99a3a' : colors[c.period],
-              borderWidth: 2,
-              borderColor: '#fff',
-            },
-          }
-        }),
+        data,
         links: edges
           .filter((e) => e.enabled && visibleIds.has(e.fromId) && visibleIds.has(e.toId))
           .map((e) => ({ source: e.fromId, target: e.toId, rawFrom: e.fromName, rawTo: e.toName })),

@@ -3,8 +3,9 @@ import { computed, onMounted, ref } from 'vue'
 import { api } from '../api'
 import { s, coursePlans } from '../store'
 import RecordEditor from './RecordEditor.vue'
-import { periods, newRecord } from '../domain'
+import { periods, newRecord, searchKey, matchesCourse } from '../domain'
 import ScheduleBoard from './ScheduleBoard.vue'
+import CoursePicker from './CoursePicker.vue'
 import RevisionReview from './RevisionReview.vue'
 
 const entries = ref([])
@@ -21,24 +22,24 @@ const editing = ref(null),
   kind = ref('courses'),
   fresh = ref(false)
 const courseSearch = ref('')
+const pickerSearch = ref('')
 const edgeSearch = ref('')
 const acknowledged = ref(false)
 const draft = computed(() => detail.value?.draft)
 const locked = computed(() => Boolean(detail.value?.entry.finalizedAt))
 const finalized = computed(() => entries.value.filter((entry) => entry.finalizedAt))
 const mutable = computed(() => Boolean(draft.value) && !locked.value && !busy.value)
-const courseList = computed(() =>
-  (draft.value?.courses || []).filter((c) =>
-    `${c.name} ${c.code} ${c.selectionGroup}`.toLowerCase().includes(courseSearch.value.toLowerCase()),
-  ),
-)
-const relations = computed(() =>
-  (draft.value?.prerequisites || []).filter((e) =>
-    `${e.fromName} ${e.toName} ${courseName(e.fromId)} ${courseName(e.toId)}`
-      .toLowerCase()
-      .includes(edgeSearch.value.toLowerCase()),
-  ),
-)
+const courseList = computed(() => {
+  const query = searchKey(courseSearch.value)
+  return (draft.value?.courses || []).filter((c) =>
+    matchesCourse(c, query) || searchKey(c.selectionGroup).includes(query))
+})
+const relations = computed(() => {
+  const query = searchKey(edgeSearch.value)
+  return (draft.value?.prerequisites || []).filter((e) =>
+    searchKey(`${e.fromName} ${e.toName} ${courseName(e.fromId)} ${courseName(e.toId)}`).includes(query) ||
+      [e.fromId, e.toId].some(id => courseMap.value.has(id) && matchesCourse(courseMap.value.get(id), query)))
+})
 const courseMap = computed(() => new Map((draft.value?.courses || []).map((c) => [c.id, c])))
 const moved = computed(() => {
   const original = new Map(detail.value.baseline.data.courses.map((c) => [c.id, c]))
@@ -63,6 +64,7 @@ async function perform(task) {
   }
 }
 function apply(result) {
+  if (result.entry.id !== detail.value?.entry.id) pickerSearch.value = ''
   detail.value = result
   const index = entries.value.findIndex((entry) => entry.id === result.entry.id)
   if (index < 0) entries.value.unshift(result.entry)
@@ -248,13 +250,8 @@ onMounted(() =>
         <button v-if="!locked" class="primary" :disabled="busy" @click="edit('courses')">新增课程</button>
       </div>
       <div v-if="!locked" class="toolbar">
-        <label class="inline">
-          调整课程
-          <select v-model="selectedCourse" :disabled="busy">
-            <option value="">选择课程</option>
-            <option v-for="c in draft.courses" :key="c.id" :value="c.id">{{ c.name }}</option>
-          </select>
-        </label>
+        <CoursePicker v-model="selectedCourse" v-model:search="pickerSearch" :disabled="busy"
+          label="调整课程" :courses="draft.courses" />
         <button
           class="secondary"
           :disabled="busy || !selectedCourse"
@@ -272,6 +269,8 @@ onMounted(() =>
       </div>
       <ScheduleBoard
         :key="detail.entry.id"
+        v-model:search="pickerSearch"
+        :selected-course="selectedCourse"
         :courses="draft.courses"
         :moves="moved"
         :selected-ids="draft.selectedIds"
@@ -288,7 +287,7 @@ onMounted(() =>
       <p class="small muted">
         必修直接统计。勾选方向和选修课程后按同一口径比较，区间课程可在编辑课程时填写学分归属学期。
       </p>
-      <input v-model="courseSearch" placeholder="搜索名称、代码或分组" aria-label="修订课程搜索" />
+      <input v-model="courseSearch" type="search" placeholder="搜索名称、代码或分组" aria-label="修订课程搜索" />
       <div class="table-wrap revision-table">
         <table>
           <thead>
@@ -297,7 +296,7 @@ onMounted(() =>
               <th>分组</th>
               <th>学分</th>
               <th>计入本次统计</th>
-              <th v-if="!locked">操作</th>
+              <th v-if="!locked" class="row-actions">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -311,16 +310,18 @@ onMounted(() =>
               <td>
                 <span v-if="!c.included">排除</span>
                 <span v-else-if="c.selectionGroup === 'REQUIRED'">必修</span>
-                <input
-                  v-else
-                  type="checkbox"
-                  :aria-label="`统计 ${c.name}`"
-                  :checked="draft.selectedIds.includes(c.id)"
-                  :disabled="locked || busy"
-                  @change="setSelected(c.id, $event.target.checked)"
-                />
+                <label v-else class="inline">
+                  <input
+                    type="checkbox"
+                    :aria-label="`统计 ${c.name}`"
+                    :checked="draft.selectedIds.includes(c.id)"
+                    :disabled="locked || busy"
+                    @change="setSelected(c.id, $event.target.checked)"
+                  />
+                  计入
+                </label>
               </td>
-              <td v-if="!locked"><button class="link" :disabled="busy" @click="edit('courses', c)">编辑</button></td>
+              <td v-if="!locked" class="row-actions"><button class="link" :disabled="busy" @click="edit('courses', c)">编辑</button></td>
             </tr>
           </tbody>
         </table>
@@ -330,7 +331,7 @@ onMounted(() =>
     <details class="panel">
       <summary>先修关系（{{ draft.prerequisites.length }} 条）</summary>
       <div class="toolbar">
-        <input v-model="edgeSearch" placeholder="搜索先修或后续课程" aria-label="修订先修关系搜索" />
+        <input v-model="edgeSearch" type="search" placeholder="搜索先修或后续课程" aria-label="修订先修关系搜索" />
         <button v-if="!locked" class="secondary" :disabled="busy" @click="edit('prerequisites')">新增先修关系</button>
       </div>
       <div class="table-wrap revision-table">
@@ -340,7 +341,7 @@ onMounted(() =>
               <th>先修课程</th>
               <th>后续课程</th>
               <th>状态</th>
-              <th v-if="!locked">操作</th>
+              <th v-if="!locked" class="row-actions">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -354,7 +355,7 @@ onMounted(() =>
                 <small class="muted">{{ courseName(edge.toId) }}</small>
               </td>
               <td>{{ edge.enabled ? '启用' : '停用' }}</td>
-              <td v-if="!locked">
+              <td v-if="!locked" class="row-actions">
                 <button class="link" :disabled="busy" @click="edit('prerequisites', edge)">编辑</button>
                 <button class="ghost danger" :disabled="busy" @click="removeEdge(edge)">删除</button>
               </td>

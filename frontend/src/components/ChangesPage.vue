@@ -1,14 +1,14 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { s, chooseCourse, activePlans } from '../store'
-import { periods, statuses, correspondenceTypes } from '../domain'
+import { periods, statuses, correspondenceTypes, searchKey, matchesCourse } from '../domain'
 import ImpactPanel from './ImpactPanel.vue'
 const status = ref('ALL'),
   search = ref('')
 const order = Object.keys(statuses)
 const rows = computed(() => {
-  const query = search.value.trim().toLowerCase()
-  const matches = (c) => c.name.toLowerCase().includes(query)
+  const query = searchKey(search.value)
+  const matches = (c) => matchesCourse(c, query)
   return (s.analysis?.changes || [])
     .filter(
       (row) =>
@@ -30,7 +30,7 @@ const sum = (list) => list.reduce((n, c) => n + Number(c.credits), 0)
   <div class="content-with-aside" :class="{ 'has-aside': s.impact }">
     <section class="panel">
       <div class="toolbar">
-        <input v-model="search" placeholder="搜索课程名称" aria-label="变更搜索" />
+        <input v-model="search" type="search" placeholder="名称、代码或编号" aria-label="变更搜索" />
         <select v-model="status" aria-label="变更状态">
           <option value="ALL">全部变化</option>
           <option v-for="(text, key) in statuses" :key="key" :value="key">{{ text }}</option>
@@ -44,7 +44,7 @@ const sum = (list) => list.reduce((n, c) => n + Number(c.credits), 0)
               <th>变化类型</th>
               <th v-for="plan in activePlans" :key="plan.id">{{ plan.versionLabel }}版</th>
               <th>变化与依据</th>
-              <th></th>
+              <th class="row-actions">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -74,7 +74,7 @@ const sum = (list) => list.reduce((n, c) => n + Number(c.credits), 0)
                 <small v-if="r.correspondenceType === 'RESTRUCTURED'">备选条目合计不等于毕业修读要求。</small>
                 <small v-if="r.status === 'PENDING'">需核对另一版目录，暂不判断增删。</small>
               </td>
-              <td><button class="link" @click="chooseCourse((r.newCourse || r.oldCourse).id)">查看影响 →</button></td>
+              <td class="row-actions"><button class="link" @click="chooseCourse((r.newCourse || r.oldCourse).id)">查看影响 →</button></td>
             </tr>
           </tbody>
         </table>

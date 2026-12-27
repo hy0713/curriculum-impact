@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import { api } from '../api'
 import { s, courses, course, action, refresh, notify, activePlans, resetReplacedPlan } from '../store'
 import RecordEditor from './RecordEditor.vue'
-import { periods, newRecord } from '../domain'
+import { periods, newRecord, matchesCourse, searchKey } from '../domain'
 const tab = ref(s.showUnbound ? 'prerequisites' : 'courses'),
   search = ref(''),
   onlyUnresolved = ref(s.showUnbound),
@@ -13,15 +13,15 @@ const tab = ref(s.showUnbound ? 'prerequisites' : 'courses'),
   replace = ref(false),
   uploadKind = ref('courses')
 s.showUnbound = false
-const rows = computed(() =>
-  courses(s.planId).filter((c) => `${c.name}${c.code}`.toLowerCase().includes(search.value.toLowerCase())),
-)
+const query = computed(() => searchKey(search.value))
+const rows = computed(() => courses(s.planId).filter((c) => matchesCourse(c, query.value)))
 const edges = computed(() =>
   s.workspace.prerequisites.filter(
     (e) =>
       e.planId === s.planId &&
       (!onlyUnresolved.value || (e.enabled && (!e.fromId || !e.toId))) &&
-      `${e.fromName}${e.toName}`.toLowerCase().includes(search.value.toLowerCase()),
+      (searchKey(`${e.fromName} ${e.toName}`).includes(query.value) ||
+        [course(e.fromId), course(e.toId)].some(c => c && matchesCourse(c, query.value))),
   ),
 )
 function edit(record) {
@@ -118,7 +118,7 @@ async function upload() {
       <button class="primary" @click="edit()">＋ {{ tab === 'courses' ? '新增课程' : '新增关系' }}</button>
     </div>
     <div class="toolbar">
-      <input v-model="search" placeholder="搜索名称或课程代码" aria-label="数据搜索" />
+      <input v-model="search" type="search" placeholder="名称、代码或编号" aria-label="数据搜索" />
       <label v-if="tab === 'prerequisites'" class="inline">
         <input v-model="onlyUnresolved" type="checkbox" />
         仅看待绑定项
@@ -139,7 +139,7 @@ async function upload() {
             <th>学分 / 时间</th>
             <th>修读分组</th>
             <th>来源</th>
-            <th></th>
+            <th class="row-actions">操作</th>
           </tr>
         </thead>
         <tbody>
@@ -163,7 +163,7 @@ async function upload() {
               {{ c.source }}
               <small v-if="c.sourcePage">PDF第{{ c.sourcePage }}页</small>
             </td>
-            <td><button class="link" @click="edit(c)">编辑</button></td>
+            <td class="row-actions"><button class="link" @click="edit(c)">编辑</button></td>
           </tr>
         </tbody>
       </table>
@@ -174,7 +174,7 @@ async function upload() {
             <th>后续课程原文 → 绑定课程</th>
             <th>状态</th>
             <th>来源</th>
-            <th></th>
+            <th class="row-actions">操作</th>
           </tr>
         </thead>
         <tbody>
@@ -196,10 +196,11 @@ async function upload() {
               {{ e.source }}
               <small>PDF第{{ e.sourcePage }}页</small>
             </td>
-            <td><button class="link" @click="edit(e)">编辑 / 绑定</button></td>
+            <td class="row-actions"><button class="link" @click="edit(e)">编辑 / 绑定</button></td>
           </tr>
         </tbody>
       </table>
+      <p v-if="!(tab === 'courses' ? rows : edges).length" class="empty">当前筛选范围内没有匹配记录。</p>
     </div>
   </section>
   <RecordEditor

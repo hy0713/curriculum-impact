@@ -1,15 +1,18 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, nextTick } from 'vue'
 import { api } from '../api'
 import { s, courses, course, selected, move, action, scheduleRequest, notify, coursePlans } from '../store'
 import { periods } from '../domain'
 import { cleanCreditOverrides } from '../credits'
 import ScheduleBoard from './ScheduleBoard.vue'
+import CoursePicker from './CoursePicker.vue'
 import TimetablePanel from './TimetablePanel.vue'
 import RepairPanel from './RepairPanel.vue'
 import ComparisonPanel from './ComparisonPanel.vue'
 import TrialDraftDialog from './TrialDraftDialog.vue'
 const transfer = ref(null)
+const repairs = ref(null)
+const search = ref('')
 const targetSemester = ref('4'),
   targetPeriod = ref('SECOND'),
   name = computed({
@@ -18,7 +21,8 @@ const targetSemester = ref('4'),
   }),
   view = ref('introduced')
 const shownCourses = computed(() => s.preview?.courses || courses(s.boardPlanId))
-const findings = computed(() => s.preview?.[view.value] || [])
+const errors = computed(() => s.preview?.afterConflicts.filter((c) => c.severity === 'ERROR') || [])
+const findings = computed(() => view.value === 'errors' ? errors.value : s.preview?.[view.value] || [])
 const availableScenarios = computed(() => s.scenarios.filter((x) => x.planId === s.boardPlanId))
 function prepareDraft(column) {
   const request = scheduleRequest()
@@ -68,6 +72,7 @@ function loadScenario(scenario) {
   )
 }
 function switchPlan() {
+  search.value = ''
   s.preview = null
   s.preflightId = ''
   s.preflight = null
@@ -83,8 +88,28 @@ function place(id, semester, period) {
   targetPeriod.value = period
   move(id, semester, period)
 }
-const noEdges = computed(() => s.preview?.coverage.boundEdges === 0)
-const errorCount = computed(() => s.preview?.afterConflicts.filter((c) => c.severity === 'ERROR').length || 0)
+function applyTrial() {
+  place(s.preflightId, targetSemester.value, targetPeriod.value)
+  const bar = document.querySelector('.trial-bar')
+  if (bar.getBoundingClientRect().bottom > window.innerHeight) bar.scrollIntoView({ block: 'center' })
+}
+async function jump(id, filter) {
+  if (filter) view.value = filter
+  await nextTick()
+  const target = document.getElementById(id)
+  if (!target) return
+  if (target.tagName === 'DETAILS') target.open = true
+  target.focus({ preventScroll: true })
+  target.scrollIntoView({ block: 'start' })
+}
+async function deleteScenario(item) {
+  if (!window.confirm(`确定删除已保存的试调「${item.name}」吗？当前课表会保留。`)) return
+  await action(async () => {
+    await api(`/scenarios/${item.id}`, undefined, 'DELETE')
+    s.scenarios = await api('/scenarios')
+  }, '试调记录已删除')
+}
+const noEdges = computed(() => !s.preview?.coverage.boundEdges)
 const destination = computed(() =>
   s.preflight?.placements.find((x) => x.semester === targetSemester.value && x.period === targetPeriod.value),
 )
@@ -120,15 +145,9 @@ const destination = computed(() =>
     <strong v-if="!s.preview.coverage.boundEdges">当前版本缺少可检查关系，无法判断先修顺序。</strong>
     <span v-else>检查范围为全部已绑定课程，选课只影响学分和时间提醒。</span>
   </div>
-  <section class="panel planner-controls">
+  <section id="trial-controls" class="panel planner-controls" tabindex="-1">
     <div class="form-grid">
-      <label class="grow">
-        调整课程
-        <select v-model="s.preflightId" aria-label="调整课程">
-          <option value="">选择一门课程，也可直接拖动卡片</option>
-          <option v-for="c in courses(s.boardPlanId)" :key="c.id" :value="c.id">{{ c.name }}</option>
-        </select>
-      </label>
+      <CoursePicker v-model="s.preflightId" v-model:search="search" label="调整课程" :courses="courses(s.boardPlanId)" />
       <label>
         目标学期
         <select v-model="targetSemester" aria-label="目标学期">
@@ -144,7 +163,7 @@ const destination = computed(() =>
       <button
         class="primary align-end"
         :disabled="!s.preflightId || s.previewBusy"
-        @click="place(s.preflightId, targetSemester, targetPeriod)"
+        @click="applyTrial"
       >
         应用试调
       </button>
@@ -159,32 +178,55 @@ const destination = computed(() =>
       <button class="link push" @click="s.page = 'credits'">选择方向与选修课 →</button>
     </div>
   </section>
-  <div class="planner-metrics">
-    <article>
-      <span>已调整课程</span>
-      <strong>{{ s.moves.length }}</strong>
-    </article>
-    <article>
-      <span>新增问题</span>
-      <strong :class="{ 'text-danger': s.preview?.introduced.length }">{{ noEdges ? '—' : s.preview?.introduced.length || 0 }}</strong>
-    </article>
-    <article>
-      <span>已消除问题</span>
-      <strong class="text-success">{{ noEdges ? '—' : s.preview?.resolved.length || 0 }}</strong>
-    </article>
-    <article>
-      <span>试调后规则冲突</span>
-      <strong>{{ noEdges ? '—' : errorCount }}</strong>
-    </article>
-    <article class="wide">
-      <span>已分配学分</span>
-      <strong>
-        {{ s.preview?.beforeCredits.total || 0 }}
-        <small>→</small>
-        {{ s.preview?.afterCredits.total || 0 }}
-      </strong>
-    </article>
-  </div>
+  <section class="trial-bar" aria-label="试调结果和快速操作">
+    <div class="planner-metrics" :aria-busy="s.previewBusy">
+      <article>
+        <button @click="jump(s.moves.length ? 'trial-moves' : 'trial-controls')">
+          <span>已调整<i>课程</i></span><strong>{{ s.moves.length }}</strong>
+        </button>
+      </article>
+      <article>
+        <button @click="jump('trial-findings', 'introduced')">
+          <span>新增问题</span>
+          <strong :class="{ 'text-danger': s.preview?.introduced.length }">{{ noEdges ? '—' : s.preview?.introduced.length || 0 }}</strong>
+        </button>
+      </article>
+      <article>
+        <button @click="jump('trial-findings', 'resolved')">
+          <span>已消除<i>问题</i></span>
+          <strong class="text-success">{{ noEdges ? '—' : s.preview?.resolved.length || 0 }}</strong>
+        </button>
+      </article>
+      <article>
+        <button @click="jump('trial-findings', 'errors')">
+          <span><i>试调后</i>规则冲突</span><strong>{{ noEdges ? '—' : errors.length }}</strong>
+        </button>
+      </article>
+      <article>
+        <button :disabled="!s.preview" @click="jump('trial-credits')">
+          <span>已分配学分</span>
+          <strong v-if="s.preview">{{ s.preview.beforeCredits.total }} <small>→</small> {{ s.preview.afterCredits.total }}</strong>
+          <strong v-else>—</strong>
+        </button>
+      </article>
+    </div>
+    <div class="trial-actions">
+      <button class="secondary" @click="jump('trial-controls')">调整位置</button>
+      <button class="primary" :disabled="!repairs?.enabled || s.busy || s.previewBusy" @click="repairs.generate()">
+        生成修复建议
+      </button>
+      <button class="secondary" @click="jump('trial-name')">保存方案</button>
+    </div>
+  </section>
+  <details v-if="s.moves.length" id="trial-moves" class="panel" tabindex="-1">
+    <summary>已调整的 {{ s.moves.length }} 门课程</summary>
+    <div class="toolbar">
+      <button v-for="m in s.moves" :key="m.courseId" class="secondary" @click="selectCard(m.courseId); jump('trial-controls')">
+        {{ course(m.courseId)?.name }} · 第{{ m.semester }}学期{{ periods[m.period] }}
+      </button>
+    </div>
+  </details>
+  <RepairPanel ref="repairs" :error-count="errors.length" @jump="jump" />
   <section class="panel board-panel">
     <div class="section-heading">
       <h2>八学期课程安排</h2>
@@ -224,6 +266,8 @@ const destination = computed(() =>
       </p>
     </div>
     <ScheduleBoard
+      v-model:search="search"
+      :selected-course="s.preflightId"
       :courses="shownCourses"
       :moves="s.moves"
       :selected-ids="selected(s.boardPlanId)"
@@ -234,7 +278,7 @@ const destination = computed(() =>
       @select="selectCard"
     />
   </section>
-  <section v-if="s.preview" class="panel">
+  <section v-if="s.preview" id="trial-credits" class="panel" tabindex="-1">
     <div class="section-heading">
       <h2>试调前后学期学分</h2>
       <span class="small muted">按当前修读选择；区间课程未分配时不计入合计</span>
@@ -267,17 +311,19 @@ const destination = computed(() =>
     </div>
   </section>
   <div class="two-columns">
-    <section class="panel">
+    <section id="trial-findings" class="panel" tabindex="-1">
       <div class="section-heading">
         <h2>实时检查结果</h2>
         <select v-model="view" aria-label="试调检查结果类型">
           <option value="introduced">新增问题（{{ s.preview?.introduced.length || 0 }}）</option>
           <option value="resolved">已消除问题（{{ s.preview?.resolved.length || 0 }}）</option>
+          <option value="errors">试调后规则冲突（{{ errors.length }}）</option>
           <option value="afterConflicts">试调后全部（{{ s.preview?.afterConflicts.length || 0 }}）</option>
           <option value="beforeConflicts">原方案全部（{{ s.preview?.beforeConflicts.length || 0 }}）</option>
         </select>
       </div>
-      <p v-if="s.preview?.coverage?.boundEdges === 0" class="empty">本版没有已绑定的先修关系，暂时无法检查顺序。</p>
+      <p v-if="!s.preview" class="empty">{{ s.previewBusy ? '正在重新校验…' : '暂时无法显示检查结果，请查看校验提示。' }}</p>
+      <p v-else-if="noEdges" class="empty">本版没有已绑定的先修关系，暂时无法检查顺序。</p>
       <p v-else-if="!findings.length" class="empty">当前分类没有检查项。没有新增问题不代表整个安排已完成全面验证。</p>
       <article v-for="f in findings" :key="`${f.id}-${f.severity}`" class="finding">
         <span class="badge" :class="f.severity === 'ERROR' ? 'REMOVED' : 'PENDING'">
@@ -299,7 +345,6 @@ const destination = computed(() =>
       </article>
     </section>
   </div>
-  <RepairPanel />
   <TimetablePanel />
   <section class="panel">
     <div class="section-heading">
@@ -307,7 +352,7 @@ const destination = computed(() =>
       <span class="small muted">保存调整记录、时间表与规则，载入时基于当前原方案重新计算</span>
     </div>
     <div class="toolbar">
-      <input v-model="name" class="grow" placeholder="例如：Python调整至第2学期下半" aria-label="试调方案名称" />
+      <input id="trial-name" v-model="name" class="grow" placeholder="例如：Python调整至第2学期下半" aria-label="试调方案名称" />
       <button
         class="primary"
         :disabled="
@@ -329,17 +374,7 @@ const destination = computed(() =>
           <small>{{ item.createdAt.replace('T', ' ').slice(0, 19) }}</small>
         </div>
         <button class="secondary" @click="loadScenario(item)">载入</button>
-        <button
-          class="ghost danger"
-          @click="
-            action(async () => {
-              await api(`/scenarios/${item.id}`, undefined, 'DELETE')
-              s.scenarios = await api('/scenarios')
-            }, '试调记录已删除')
-          "
-        >
-          删除
-        </button>
+        <button class="ghost danger" :disabled="s.busy" @click="deleteScenario(item)">删除</button>
       </article>
     </div>
   </section>

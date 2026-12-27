@@ -119,7 +119,7 @@ function openStat(item) {
         <small>按当前选择统计已分配学分</small>
       </div>
       <div class="plot" v-if="series.length">
-        <div v-for="i in 5" :key="i" class="gridline" :style="{ top: (i - 1) * 25 + '%' }">
+        <div v-for="i in 5" :key="i" class="gridline" :style="{ '--level': (5 - i) * 25 + '%' }">
           <span>{{ (ceiling * (5 - i)) / 4 }}</span>
         </div>
         <button
@@ -132,7 +132,7 @@ function openStat(item) {
           @click="s.page = 'credits'"
           :aria-label="'第' + i + '学期 ' + series.map((l) => l.name + '版 ' + l.values[i - 1] + ' 学分').join('，')"
         >
-          <i v-for="line in series" :key="line.name" :style="{ height: (line.values[i - 1] * 100) / ceiling + '%' }" />
+          <i v-for="line in series" :key="line.name" :style="{ '--credits': (line.values[i - 1] * 100) / ceiling + '%' }" />
           <span>第{{ i }}学期</span>
           <b v-if="hover === i">{{ series.map((l) => l.values[i - 1]).join(' / ') }}</b>
         </button>

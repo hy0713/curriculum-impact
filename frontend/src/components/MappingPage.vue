@@ -2,7 +2,9 @@
 import { computed, ref } from 'vue'
 import { api } from '../api'
 import { s, courses, course, action, refresh, notify, activePlans, inPair } from '../store'
-import { correspondenceTypes } from '../domain'
+import { correspondenceTypes, searchKey, matchesCourse } from '../domain'
+import AppDialog from './AppDialog.vue'
+import CoursePicker from './CoursePicker.vue'
 const search = ref(''),
   kind = ref('ALL'),
   status = ref('ACTIVE'),
@@ -12,8 +14,8 @@ const all = computed(() => s.workspace.correspondences.filter(inPair))
 const mappings = computed(() => s.workspace.mappings.filter(inPair))
 const priority = ['MERGE', 'SPLIT', 'RESTRUCTURED', 'RENAME', 'ADDED', 'REMOVED', 'EQUIVALENT']
 const shown = computed(() => {
-  const query = search.value.trim().toLowerCase()
-  const match = (id) => course(id)?.name.toLowerCase().includes(query)
+  const query = searchKey(search.value)
+  const match = (id) => course(id) && matchesCourse(course(id), query)
   return all.value
     .filter((g) => {
       if (kind.value !== 'ALL' && g.type !== kind.value) return false
@@ -29,6 +31,18 @@ async function save(g, message = '对应记录已保存') {
     if (editing.value === submittedForm) editing.value = null
     await refresh()
   }, message)
+}
+function disableGroup(g) {
+  const names = [...g.oldCourseIds, ...g.newCourseIds].map((id) => course(id)?.name || id)
+  if (window.confirm(`确定停用「${[...new Set(names)].join('、')}」的课程对应吗？历史记录会保留。`))
+    save({ ...g, status: 'REJECTED' }, '对应已停用，历史保留')
+}
+function removeMapping(m) {
+  if (!window.confirm('确定撤销这条单门课程对应吗？将重新计算版本差异。')) return
+  action(async () => {
+    await api(`/mappings/${m.id}`, undefined, 'DELETE')
+    await refresh()
+  })
 }
 function edit(g) {
   editing.value = g
@@ -99,7 +113,7 @@ async function supplement() {
       <button class="secondary" @click="edit()">新增对应组</button>
     </div>
     <div class="toolbar">
-      <input v-model="search" placeholder="搜索课程名称" aria-label="对应组搜索" />
+      <input v-model="search" type="search" placeholder="名称、代码或编号" aria-label="对应组搜索" />
       <select v-model="kind" aria-label="对应类型">
         <option value="ALL">全部类型</option>
         <option v-for="(label, key) in correspondenceTypes" :key="key" :value="key">{{ label }}</option>
@@ -117,7 +131,7 @@ async function supplement() {
             <th>关系类型</th>
             <th v-for="plan in activePlans" :key="plan.id">{{ plan.versionLabel }}版课程</th>
             <th>对应依据</th>
-            <th>操作</th>
+            <th class="row-actions">操作</th>
           </tr>
         </thead>
         <tbody>
@@ -144,7 +158,7 @@ async function supplement() {
                 <p class="small muted">{{ g.evidence }}</p>
               </details>
             </td>
-            <td>
+            <td class="row-actions">
               <div class="vertical-actions">
                 <button class="link" @click="edit(g)">编辑</button>
                 <button class="link" @click="showHistory(g)">查看历史</button>
@@ -152,7 +166,7 @@ async function supplement() {
                   v-if="g.status !== 'REJECTED'"
                   class="link danger"
                   :disabled="s.busy"
-                  @click="save({ ...g, status: 'REJECTED' }, '对应已停用，历史保留')"
+                  @click="disableGroup(g)"
                 >
                   停用
                 </button>
@@ -164,91 +178,77 @@ async function supplement() {
       <p v-if="!shown.length" class="empty">当前筛选没有对应记录。</p>
     </div>
   </section>
-  <div v-if="editing" class="modal-layer" @click.self="editing = null">
-    <section class="modal panel" role="dialog" aria-modal="true" aria-label="编辑课程对应组">
-      <div class="section-heading">
-        <h2>编辑课程对应</h2>
-        <button class="ghost" @click="editing = null">关闭</button>
+  <AppDialog v-if="editing" v-slot="{ close }" label="编辑课程对应组" :draft="editing" :busy="s.busy" @close="editing = null">
+    <div class="section-heading">
+      <h2>编辑课程对应</h2>
+      <button class="ghost" :disabled="s.busy" @click="close">关闭</button>
+    </div>
+    <form @submit.prevent="save(editing)">
+      <div class="form-grid modal-fields" :inert="s.busy">
+        <label>
+          对应类型
+          <select v-model="editing.type" aria-label="编辑对应类型" autofocus>
+            <option v-for="(label, key) in correspondenceTypes" :key="key" :value="key">{{ label }}</option>
+          </select>
+        </label>
+        <label class="inline">
+          <input
+            type="checkbox"
+            :checked="editing.status !== 'REJECTED'"
+            @change="editing.status = $event.target.checked ? 'REVIEWED' : 'REJECTED'"
+          />
+          启用此对应
+        </label>
+        <CoursePicker v-model="editing.oldCourseIds" multiple label="旧版对应组课程" search-label="筛选旧版课程"
+          :title="activePlans[0]?.versionLabel + '版课程（可多选）'"
+          :courses="available(s.request.oldPlanId, 'oldCourseIds')" />
+        <CoursePicker v-model="editing.newCourseIds" multiple label="新版对应组课程" search-label="筛选新版课程"
+          :title="activePlans[1]?.versionLabel + '版课程（可多选）'"
+          :courses="available(s.request.newPlanId, 'newCourseIds')" />
+        <label class="span-all">
+          对应依据
+          <textarea v-model="editing.evidence" rows="5" required maxlength="12000" aria-label="对应依据"></textarea>
+        </label>
+        <label class="span-all">
+          修订备注
+          <textarea v-model="editing.note" rows="2" maxlength="3000" aria-label="修订备注"></textarea>
+        </label>
       </div>
-      <form @submit.prevent="save(editing)">
-        <div class="form-grid modal-fields">
-          <label>
-            对应类型
-            <select v-model="editing.type" aria-label="编辑对应类型">
-              <option v-for="(label, key) in correspondenceTypes" :key="key" :value="key">{{ label }}</option>
-            </select>
-          </label>
-          <label class="inline">
-            <input
-              type="checkbox"
-              :checked="editing.status !== 'REJECTED'"
-              @change="editing.status = $event.target.checked ? 'REVIEWED' : 'REJECTED'"
-            />
-            启用此对应
-          </label>
-          <label>
-            {{ activePlans[0]?.versionLabel }}版课程（可多选）
-            <select v-model="editing.oldCourseIds" multiple size="8" aria-label="旧版对应组课程">
-              <option v-for="c in available(s.request.oldPlanId, 'oldCourseIds')" :key="c.id" :value="c.id">
-                {{ c.name }}
-              </option>
-            </select>
-          </label>
-          <label>
-            {{ activePlans[1]?.versionLabel }}版课程（可多选）
-            <select v-model="editing.newCourseIds" multiple size="8" aria-label="新版对应组课程">
-              <option v-for="c in available(s.request.newPlanId, 'newCourseIds')" :key="c.id" :value="c.id">
-                {{ c.name }}
-              </option>
-            </select>
-          </label>
-          <label class="span-all">
-            对应依据
-            <textarea v-model="editing.evidence" rows="5" required maxlength="12000" aria-label="对应依据"></textarea>
-          </label>
-          <label class="span-all">
-            修订备注
-            <textarea v-model="editing.note" rows="2" maxlength="3000" aria-label="修订备注"></textarea>
-          </label>
-        </div>
-        <p class="small muted">
-          整合：旧多对新一；拆分：旧一对新多；重组可按课程或模块对照。调整成员前，先停用其他占用这些课程的对应组。Ctrl或Shift可多选。
-        </p>
-        <p v-if="s.error" class="notice error">{{ s.error }}</p>
-        <div class="modal-actions">
-          <button class="secondary" type="button" @click="editing = null">取消</button>
-          <button class="primary" :disabled="s.busy">保存并保留历史</button>
-        </div>
-      </form>
-    </section>
-  </div>
-  <div v-if="history" class="modal-layer" @click.self="history = null">
-    <section class="modal panel" role="dialog" aria-modal="true" aria-label="课程对应历史">
-      <div class="section-heading">
-        <h2>课程对应历史</h2>
-        <button class="ghost" @click="history = null">关闭</button>
+      <p class="small muted">
+        整合：旧多对新一；拆分：旧一对新多；重组可按课程或模块对照。调整成员前，先停用其他占用这些课程的对应组。Ctrl或Shift可多选。
+      </p>
+      <p v-if="s.error" class="notice error" role="alert">{{ s.error }}</p>
+      <div class="modal-actions">
+        <button class="secondary" type="button" :disabled="s.busy" @click="close">取消</button>
+        <button class="primary" :disabled="s.busy">保存并保留历史</button>
       </div>
-      <article v-for="(event, i) in history.entries" :key="i" class="audit-event">
-        <strong>
-          {{
-            {
-              INFER: '首次整理',
-              INFERRED: '更新对应',
-              REVIEWED: '资料校核',
-              CONFIRMED: '保存对应',
-              REJECTED: '停用对应',
-            }[event.action] || '修订记录'
-          }}
-        </strong>
-        <small>
-          {{ event.changed_at.replace('T', ' ').slice(0, 19) }}
-          <span v-if="i > 0">· 历史版本</span>
-        </small>
-        <p class="small">{{ eventPayload(event).evidence }}</p>
-        <p v-if="historyNote(event)" class="small muted">{{ historyNote(event) }}</p>
-      </article>
-    </section>
-  </div>
+    </form>
+  </AppDialog>
+  <AppDialog v-if="history" v-slot="{ close }" label="课程对应历史" @close="history = null">
+    <div class="section-heading">
+      <h2>课程对应历史</h2>
+      <button class="ghost" @click="close">关闭</button>
+    </div>
+    <article v-for="(event, i) in history.entries" :key="i" class="audit-event">
+      <strong>
+        {{
+          {
+            INFER: '首次整理',
+            INFERRED: '更新对应',
+            REVIEWED: '资料校核',
+            CONFIRMED: '保存对应',
+            REJECTED: '停用对应',
+          }[event.action] || '修订记录'
+        }}
+      </strong>
+      <small>
+        {{ event.changed_at.replace('T', ' ').slice(0, 19) }}
+        <span v-if="i > 0">· 历史版本</span>
+      </small>
+      <p class="small">{{ eventPayload(event).evidence }}</p>
+      <p v-if="historyNote(event)" class="small muted">{{ historyNote(event) }}</p>
+    </article>
+  </AppDialog>
 
   <section v-if="mappings.length" class="panel">
     <h2>已有单门对应</h2>
@@ -260,7 +260,7 @@ async function supplement() {
             <th>旧版</th>
             <th>新版</th>
             <th>说明</th>
-            <th></th>
+            <th class="row-actions">操作</th>
           </tr>
         </thead>
         <tbody>
@@ -268,18 +268,8 @@ async function supplement() {
             <td>{{ course(m.oldCourseId)?.name || '—' }}</td>
             <td>{{ course(m.newCourseId)?.name || '—' }}</td>
             <td>{{ m.note }}</td>
-            <td>
-              <button
-                class="link"
-                @click="
-                  action(async () => {
-                    await api(`/mappings/${m.id}`, undefined, 'DELETE')
-                    await refresh()
-                  })
-                "
-              >
-                撤销单门对应
-              </button>
+            <td class="row-actions">
+              <button class="link danger" :disabled="s.busy" @click="removeMapping(m)">撤销单门对应</button>
             </td>
           </tr>
         </tbody>

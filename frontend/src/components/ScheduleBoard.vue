@@ -1,10 +1,11 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { fixedSemester, periods } from '../domain'
+import { fixedSemester, periods, matchesCourse, searchKey } from '../domain'
 const props = defineProps({
   courses: Array,
   moves: Array,
   selectedIds: Array,
+  selectedCourse: String,
   busy: Boolean,
   preflight: Object,
   preflightBusy: Boolean,
@@ -14,17 +15,25 @@ const props = defineProps({
 const emit = defineEmits(['move', 'select'])
 const dragged = ref(null),
   over = ref('')
-const search = ref(''),
-  onlySelected = ref(!props.showAll)
+const search = defineModel('search', { default: '' })
+const onlySelected = ref(!props.showAll)
+const scroller = ref(null)
+function locateSemester(event) {
+  const column = scroller.value.querySelectorAll('.semester-column')[Number(event.target.value) - 1]
+  scroller.value.scrollTo({ left: column.offsetLeft, top: 0 })
+  scroller.value.scrollIntoView({ block: 'start' })
+  column.querySelector('header').focus({ preventScroll: true })
+  event.target.value = ''
+}
 const lanes = Object.entries(periods).map(([id, name]) => ({ id, name }))
 const placementLabels = { GREEN: '已检查无冲突', YELLOW: '需核实', RED: '先修冲突', GRAY: '缺少可检查关系' }
 const moved = computed(() => new Set(props.moves.map((m) => m.courseId)))
 const board = computed(() => {
   const selected = new Set(props.selectedIds)
-  const query = search.value.trim().toLowerCase()
+  const query = searchKey(search.value)
   const groups = new Map()
   for (const course of props.courses) {
-    if (!course.name.toLowerCase().includes(query)) continue
+    if (!matchesCourse(course, query)) continue
     if (onlySelected.value && course.selectionGroup !== 'REQUIRED' && !selected.has(course.id)) continue
     const sem = fixedSemester(course)
     const key = sem ? sem + course.period : 'pending'
@@ -58,13 +67,19 @@ function drop(event, semester, lane) {
 </script>
 <template>
   <div class="toolbar">
-    <input v-model="search" placeholder="搜索课程" aria-label="试调表课程搜索" />
+    <input v-model="search" type="search" placeholder="筛选课表和选课列表" aria-label="试调表课程搜索" />
     <label class="inline">
       <input v-model="onlySelected" type="checkbox" />
       仅显示必修及已选课程
     </label>
-    <span class="muted">横向滚动查看八个学期</span>
+    <select class="push" aria-label="定位学期" @change="locateSemester">
+      <option disabled selected value="">定位到学期</option>
+      <option v-for="i in 8" :key="i" :value="i">第 {{ i }} 学期</option>
+    </select>
   </div>
+  <p v-if="search && !board.size" class="notice small">
+    当前课表筛选范围内没有课程。{{ onlySelected ? '可取消「仅显示必修及已选课程」后再查找。' : '请检查名称、课程代码或编号。' }}
+  </p>
   <div v-if="unplaced.length" class="unplaced">
     <strong>区间 / 待安排课程</strong>
     <span v-if="!readOnly" class="muted">可拖入具体学期。</span>
@@ -73,6 +88,7 @@ function drop(event, semester, lane) {
         v-for="c in unplaced"
         :key="c.id"
         class="course-card"
+        :aria-pressed="selectedCourse === c.id"
         :draggable="!busy && !readOnly"
         @dragstart="start($event, c)"
         @dragend="dragged = null"
@@ -83,10 +99,10 @@ function drop(event, semester, lane) {
       </button>
     </div>
   </div>
-  <div class="schedule-scroll">
+  <div ref="scroller" class="schedule-scroll" tabindex="0" role="region" aria-label="八学期课程表，可横向滚动">
     <div class="schedule-grid">
       <div v-for="semester in 8" :key="semester" class="semester-column">
-        <header>
+        <header tabindex="-1">
           <span>SEMESTER {{ semester.toString().padStart(2, '0') }}</span>
           <strong>第 {{ semester }} 学期</strong>
         </header>
@@ -114,6 +130,7 @@ function drop(event, semester, lane) {
             v-for="c in cards(semester, lane.id)"
             :key="c.id"
             class="course-card"
+            :aria-pressed="selectedCourse === c.id"
             :class="{ moved: moved.has(c.id), dragging: dragged === c.id }"
             :draggable="!busy && !readOnly"
             @dragstart="start($event, c)"

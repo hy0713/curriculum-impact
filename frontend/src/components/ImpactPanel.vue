@@ -20,7 +20,7 @@ const scopes = computed(() => {
 })
 </script>
 <template>
-  <aside v-if="s.impact" class="panel impact-panel">
+  <aside v-if="s.impact" id="impact-panel" class="panel impact-panel" tabindex="-1" :aria-label="course(s.focusId)?.name + '的关联影响'">
     <div class="section-heading">
       <div>
         <span class="eyebrow">CHANGE IMPACT</span>

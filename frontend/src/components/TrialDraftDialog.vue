@@ -1,12 +1,12 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { api } from '../api'
 import { s, action, course, notify, refresh } from '../store'
 import { periods } from '../domain'
+import AppDialog from './AppDialog.vue'
 
 const props = defineProps({ source: { type: Object, required: true } })
 const emit = defineEmits(['close'])
-const dialog = ref(null)
 const saving = ref(false)
 const error = ref('')
 const { request, planVersion, label } = props.source
@@ -31,18 +31,16 @@ async function create() {
   }
 }
 function reload() {
-  emit('close')
   action(refresh, '已刷新原方案，请重新核对试调或比较结果')
 }
-onMounted(() => dialog.value.showModal())
 </script>
 
 <template>
-  <dialog ref="dialog" aria-labelledby="transfer-title" class="panel modal" @cancel.prevent="!saving && emit('close')">
+  <AppDialog v-slot="{ close }" label="从试调创建修订草稿" :draft="name" :busy="saving" @close="emit('close')">
     <form @submit.prevent="create">
       <div class="section-heading">
-        <h2 id="transfer-title">从试调创建修订草稿</h2>
-        <button type="button" class="ghost" :disabled="saving" @click="emit('close')">关闭</button>
+        <h2>从试调创建修订草稿</h2>
+        <button type="button" class="ghost" :disabled="saving" @click="close">关闭</button>
       </div>
       <p class="origin">{{ label }}</p>
       <p class="small muted">{{ request.planId }} 版 · 原方案数据标记 {{ planVersion }}</p>
@@ -82,17 +80,15 @@ onMounted(() => dialog.value.showModal())
       </p>
       <p v-if="error" class="notice error" role="alert">{{ error }}</p>
       <div class="modal-actions">
-        <button class="secondary" type="button" :disabled="saving" @click="emit('close')">取消</button>
-        <button v-if="error" class="secondary" type="button" :disabled="saving" @click="reload">刷新并重新核对</button>
+        <button class="secondary" type="button" :disabled="saving" @click="close">取消</button>
+        <button v-if="error" class="secondary" type="button" :disabled="saving" @click="close() && reload()">刷新并重新核对</button>
         <button class="primary" :disabled="saving || !name.trim()">{{ saving ? '正在创建…' : '确认创建并打开' }}</button>
       </div>
     </form>
-  </dialog>
+  </AppDialog>
 </template>
 
 <style scoped>
-dialog { color:var(--ink); width:min(690px,94vw); max-height:88dvh }
-dialog::backdrop { background:#10254566 }
 .origin { font-size:17px; color:#194eae; font-weight:600 }
 label, h3 { margin-top:18px }
 .table-wrap { max-height:25vh }

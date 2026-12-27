@@ -1,7 +1,7 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { s, courses, chooseCourse, coursePlans } from '../store'
-import { graphOption } from '../domain'
+import { graphOption, matchesCourse, searchKey } from '../domain'
 import Chart from './Chart.vue'
 import ImpactPanel from './ImpactPanel.vue'
 const onlyRelated = ref(true),
@@ -31,7 +31,36 @@ const shown = computed(() => {
   const paths = new Set([...s.impact.oldImpact, ...s.impact.newImpact].flatMap((n) => n.pathIds))
   return list.filter((c) => paths.has(c.id) || roots.value.includes(c.id))
 })
-const option = computed(() => graphOption(shown.value, edges.value, roots.value))
+const search = ref('')
+const listOpen = ref(false)
+const roam = ref(window.matchMedia('(pointer: fine)').matches)
+const viewport = ref(null)
+const resetKey = ref(0)
+const option = computed(() => graphOption(shown.value, edges.value, roots.value, roam.value))
+const chartSize = computed(() => {
+  const { width, height } = option.value.series[0]
+  return { minWidth: width + 128 + 'px', minHeight: height + 100 + 'px' }
+})
+const matches = computed(() => {
+  const query = searchKey(search.value)
+  return shown.value.filter((c) => matchesCourse(c, query))
+})
+function clearSearch() {
+  search.value = ''
+  listOpen.value = false
+}
+watch(graphPlanId, clearSearch)
+watch(shown, () => viewport.value?.scrollTo(0, 0), { flush: 'post' })
+async function selectCourse(id) {
+  clearSearch()
+  await chooseCourse(id)
+  await nextTick()
+  if (s.focusId === id) document.getElementById('impact-panel')?.focus()
+}
+function resetView() {
+  resetKey.value++
+  viewport.value.scrollTo(0, 0)
+}
 const conflicts = computed(
   () => (graphPlanId.value === s.request.oldPlanId ? s.analysis?.oldConflicts : s.analysis?.newConflicts) || [],
 )
@@ -41,7 +70,7 @@ const conflicts = computed(
     <div>
       <span class="eyebrow">PREREQUISITE NETWORK</span>
       <h1>先修关系与顺序检查</h1>
-      <p>箭头由先修课指向后续课。点击节点查看关联路径，滚轮缩放，拖动画布。</p>
+      <p>箭头由先修课指向后续课。点击节点或从课程列表选择，查看关联路径。</p>
     </div>
     <select v-model="graphPlanId" aria-label="关系图版本">
       <option v-for="p in coursePlans" :key="p.id" :value="p.id">{{ p.name }}</option>
@@ -51,14 +80,10 @@ const conflicts = computed(
     <section class="panel">
       <div class="toolbar">
         <span class="small muted" aria-label="关系图课程数量">{{ shown.length }}门课程</span>
-        <span class="legend-dot blue"></span>
-        <span>上半学期</span>
-        <span class="legend-dot violet"></span>
-        <span>下半学期</span>
-        <span class="legend-dot full"></span>
-        <span>全学期</span>
-        <span class="legend-dot gray"></span>
-        <span>时间段未注明</span>
+        <span class="graph-key"><i class="legend-dot blue"></i>上半学期</span>
+        <span class="graph-key"><i class="legend-dot violet"></i>下半学期</span>
+        <span class="graph-key"><i class="legend-dot full"></i>全学期</span>
+        <span class="graph-key"><i class="legend-dot gray"></i>时间段未注明</span>
         <label class="inline push">
           <input v-model="showIsolated" type="checkbox" />
           显示无先修关系的课程
@@ -68,7 +93,29 @@ const conflicts = computed(
           仅看所选课程关联范围
         </label>
       </div>
-      <Chart v-if="shown.length" class="graph-chart" :option="option" label="课程先修关系有向图" @course="chooseCourse" />
+      <template v-if="shown.length">
+        <div class="toolbar graph-controls">
+          <input v-model="search" type="search" class="grow" aria-label="搜索图中课程" placeholder="搜索图中课程名称或代码"
+            @input="listOpen = true" @keydown.esc="clearSearch"
+            @keydown.enter.prevent="!$event.isComposing && matches.length === 1 && selectCourse(matches[0].id)" />
+          <button class="secondary" :aria-expanded="listOpen" @click="listOpen = !listOpen">
+            {{ listOpen ? '收起列表' : '课程列表' }}（{{ matches.length }}）
+          </button>
+          <label class="inline"><input v-model="roam" type="checkbox" aria-label="图内缩放与拖动" />缩放拖动</label>
+          <button class="secondary" @click="resetView" aria-label="还原视图">复位</button>
+        </div>
+        <div v-if="listOpen" class="graph-list" role="group" aria-label="图中课程列表">
+          <button v-for="c in matches" :key="c.id" :aria-pressed="roots.includes(c.id)" @click="selectCourse(c.id)">
+            <strong>{{ c.name }}</strong>
+            <small>{{ c.code || c.id }} · {{ c.semester ? '第' + c.semester + '学期' : '学期未定' }}</small>
+          </button>
+          <p v-if="!matches.length" class="muted">当前图中未找到课程，请检查上方的显示范围或关键词。</p>
+        </div>
+        <p class="small muted">横向滚动查看各学期。{{ roam ? '滚轮缩放，拖动画布。' : '可滑动图表，或用方向键滚动。' }}</p>
+        <div ref="viewport" class="graph-viewport" role="region" tabindex="0" aria-label="先修图滚动区域">
+          <Chart :key="resetKey" class="graph-chart" :style="chartSize" :option="option" label="课程先修关系有向图" @course="selectCourse" />
+        </div>
+      </template>
       <p v-else class="empty">
         {{ s.impact && onlyRelated ? '本版没有所选课程的已绑定路径，可取消范围筛选。'
           : '没有可绘制的已绑定关系。勾选“显示无先修关系的课程”可查看全部课程。' }}
@@ -127,3 +174,12 @@ const conflicts = computed(
     </div>
   </section>
 </template>
+<style scoped>
+.graph-viewport { overflow:auto; max-height:68dvh; border:1px solid var(--line); border-radius:10px }
+.graph-controls { gap:8px }
+.graph-key { display:inline-flex; align-items:center; gap:5px }
+.graph-chart { height:clamp(240px,42vh,440px); background:radial-gradient(#dfe7f6 1px,transparent 1px) 0 0/18px 18px }
+.graph-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:6px; max-height:36dvh; overflow:auto; padding:4px }
+.graph-list button { display:block; text-align:left; padding:8px 12px; border-radius:8px; min-height:48px; background:var(--soft); overflow-wrap:anywhere }
+.graph-list button:hover,.graph-list button[aria-pressed=true] { background:#e7efff; color:var(--blue) }
+</style>
